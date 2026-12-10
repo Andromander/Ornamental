@@ -3,11 +3,12 @@ package com.androsa.ornamental.data.provider;
 import com.androsa.ornamental.blocks.*;
 import com.androsa.ornamental.builder.OrnamentBuilder;
 import com.androsa.ornamental.registry.ModTags;
-import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -83,7 +84,7 @@ public abstract class OrnamentalRecipeProvider extends RecipeProvider {
         RecipeCategory category = RecipeCategory.BUILDING_BLOCKS;
         ShapedRecipeBuilder recipe = ShapedRecipeBuilder.shaped(registry, category, result.get(), stonecutter ? 4 : 8);
         if (override) {
-            recipe.define('/', ItemTags.STAIRS)
+            recipe.define('/', BlockItemTags.STAIRS.item())
                     .pattern("# /")
                     .pattern("## ")
                     .pattern("###");
@@ -115,7 +116,7 @@ public abstract class OrnamentalRecipeProvider extends RecipeProvider {
             RecipeCategory category = RecipeCategory.BUILDING_BLOCKS;
             ShapedRecipeBuilder recipe = ShapedRecipeBuilder.shaped(registry, RecipeCategory.BUILDING_BLOCKS, result.get(), 6);
             if (override) {
-                recipe.define('/', ItemTags.SLABS)
+                recipe.define('/', BlockItemTags.SLABS.item())
                         .pattern(" / ")
                         .pattern("###");
             } else {
@@ -142,7 +143,7 @@ public abstract class OrnamentalRecipeProvider extends RecipeProvider {
     public void fence(HolderGetter<Item> registry, Supplier<? extends OrnamentFence> result, ItemLike bigItem, ItemLike smallItem, boolean override) {
         ShapedRecipeBuilder recipe = ShapedRecipeBuilder.shaped(registry, RecipeCategory.DECORATIONS, result.get(), 3);
         if (override) {
-            recipe.define('*', ItemTags.FENCES)
+            recipe.define('*', BlockItemTags.FENCES.item())
                     .pattern(" * ")
                     .pattern("#/#")
                     .pattern("#/#");
@@ -167,7 +168,7 @@ public abstract class OrnamentalRecipeProvider extends RecipeProvider {
         if (result.get() instanceof OrnamentalBlock ornament) {
             ShapedRecipeBuilder recipe = ShapedRecipeBuilder.shaped(registry, RecipeCategory.REDSTONE, result.get());
             if (override) {
-                recipe.define('/', ItemTags.TRAPDOORS)
+                recipe.define('/', BlockItemTags.TRAPDOORS.item())
                         .pattern(" /")
                         .pattern("##")
                         .pattern("##");
@@ -192,7 +193,7 @@ public abstract class OrnamentalRecipeProvider extends RecipeProvider {
         if (result.get() instanceof OrnamentalBlock ornament) {
             ShapedRecipeBuilder recipe = ShapedRecipeBuilder.shaped(registry, RecipeCategory.REDSTONE, result.get());
             if (override) {
-                recipe.define('/', ItemTags.TRAPDOORS)
+                recipe.define('/', BlockItemTags.TRAPDOORS.item())
                         .pattern(" / ")
                         .pattern("###")
                         .pattern("###");
@@ -242,7 +243,7 @@ public abstract class OrnamentalRecipeProvider extends RecipeProvider {
         if (result.get() instanceof OrnamentalBlock ornament) {
             ShapedRecipeBuilder recipe = ShapedRecipeBuilder.shaped(registry, RecipeCategory.REDSTONE, result.get());
             if (override) {
-                recipe.define('/', ItemTags.DOORS)
+                recipe.define('/', BlockItemTags.DOORS.item())
                         .pattern("## ")
                         .pattern("##/")
                         .pattern("## ");

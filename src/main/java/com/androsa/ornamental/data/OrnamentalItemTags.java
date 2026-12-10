@@ -6,6 +6,8 @@ import com.androsa.ornamental.registry.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagAppender;
+import net.minecraft.tags.BlockItemTags;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -34,34 +36,28 @@ public class OrnamentalItemTags extends OrnamentalItemTagProvider {
     public static final List<Supplier<? extends Block>> TRAPDOORS = Lists.newArrayList();
     public static final List<Supplier<? extends Block>> WALLS = Lists.newArrayList();
 
-    public OrnamentalItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> provider, BlockTagsProvider blockTags) {
+    public OrnamentalItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> provider, CompletableFuture<TagLookup<Block>> blockTags) {
         super(output, provider, OrnamentalMod.MODID, blockTags);
     }
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        (new OrnamentalBlockItemTags() {
-            @Override
-            protected TagAppender<Block, Block> tag(TagKey<Block> blocktag, TagKey<Item> itemtag) {
-                return new BlockToItemTag(OrnamentalItemTags.this.tag(itemtag));
-            }
-        }).run();
+        copy(ModTags.Blocks.BEAMS, ModTags.Items.BEAMS);
+        copy(BlockTags.DOORS, BlockItemTags.DOORS.item());
+        copy(BlockTags.FENCES, BlockItemTags.FENCES.item());
+        copy(Tags.Blocks.FENCES, Tags.Items.FENCES);
+        copy(BlockTags.FENCE_GATES, ItemTags.FENCE_GATES);
+        copy(Tags.Blocks.FENCE_GATES, Tags.Items.FENCE_GATES);
+        copy(ModTags.Blocks.POLES, ModTags.Items.POLES);
+        copy(ModTags.Blocks.SADDLE_DOORS, ModTags.Items.SADDLE_DOORS);
+        copy(BlockTags.SLABS, BlockItemTags.SLABS.item());
+        copy(BlockTags.STAIRS, BlockItemTags.STAIRS.item());
+        copy(ModTags.Blocks.SUPPORTS, ModTags.Items.SUPPORTS);
+        copy(BlockTags.TRAPDOORS, BlockItemTags.TRAPDOORS.item());
+        copy(BlockTags.WALLS, ItemTags.WALLS);
 
-        addToTag(ModTags.Items.BEAMS, BEAMS);
-        addToTag(ItemTags.DOORS, DOORS);
-        addToTag(ItemTags.FENCES, FENCES);
-        addToTag(Tags.Items.FENCES, FENCES);
-        addToTag(Tags.Items.FENCE_GATES, FENCE_GATES);
         addToTag(Tags.Items.FENCES_NETHER_BRICK, NETHER_BRICK_FENCES);
         addToTag(ItemTags.PIGLIN_LOVED, PIGLIN_LOVED);
-        addToTag(ModTags.Items.POLES, POLES);
-        addToTag(ModTags.Items.SADDLE_DOORS, SADDLE_DOORS);
-        addToTag(ItemTags.SLABS, SLABS);
-        addToTag(ItemTags.STAIRS, STAIRS);
-        addToTag(ModTags.Items.SUPPORTS, SUPPORTS);
-        addToTag(ItemTags.TRAPDOORS, TRAPDOORS);
-        addToTag(ItemTags.WALLS, WALLS);
-
         tag(ModTags.Items.SUPPORT_FILLERS).addTags(ModTags.Items.POLES, ModTags.Items.BEAMS, ModTags.Items.SUPPORTS);
     }
 }

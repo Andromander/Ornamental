@@ -9,7 +9,9 @@ import com.androsa.ornamental.registry.helper.RegistryHelper;
 import com.google.common.collect.Lists;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public class ModBlocks {
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(OrnamentalMod.MODID);

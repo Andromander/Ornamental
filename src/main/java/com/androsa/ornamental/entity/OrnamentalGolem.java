@@ -6,6 +6,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
 import net.minecraft.world.entity.monster.Creeper;
@@ -50,9 +51,9 @@ public class OrnamentalGolem extends AbstractGolem {
     @Override
     public boolean canAttack(LivingEntity target) {
         if (targetCreeper) {
-            return !target.is(EntityType.PLAYER) && super.canAttack(target);
+            return !target.is(EntityTypes.PLAYER) && super.canAttack(target);
         }
-        return !target.is(EntityType.CREEPER) && !target.is(EntityType.PLAYER) && super.canAttack(target);
+        return !target.is(EntityTypes.CREEPER) && !target.is(EntityTypes.PLAYER) && super.canAttack(target);
     }
 
     @Override

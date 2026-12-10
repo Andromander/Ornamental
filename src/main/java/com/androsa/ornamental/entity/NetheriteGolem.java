@@ -119,7 +119,7 @@ public class NetheriteGolem extends OrnamentalGolem {
 
     @Override
     public boolean canAttack(LivingEntity target) {
-        return !target.is(EntityType.PLAYER) || target.getType().getCategory() != MobCategory.MISC;
+        return !target.is(EntityTypes.PLAYER) || target.getType().getCategory() != MobCategory.MISC;
     }
 
     private float getAttackDamage() {

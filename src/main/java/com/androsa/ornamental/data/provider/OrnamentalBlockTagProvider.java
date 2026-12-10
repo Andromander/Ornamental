@@ -1,6 +1,7 @@
 package com.androsa.ornamental.data.provider;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.*;
@@ -18,7 +19,7 @@ public abstract class OrnamentalBlockTagProvider extends BlockTagsProvider {
 
     protected void addToTag(TagKey<Block> tag, List<Supplier<? extends Block>> set) {
         for (Supplier<? extends Block> block : set) {
-            tag(tag).add(block.get());
+            tag(tag).add(BuiltInRegistries.BLOCK.wrapAsHolder(block.get()).getKey());
         }
     }
 }

@@ -29,7 +29,7 @@ public class PropertiesHelper {
         if (!builder.isSolid) props.noOcclusion();
         if (builder.lavaIgnites) props.ignitedByLava();
         if (builder.postProcess != null) props.postProcess(builder.postProcess);
-        if (builder.emissiveRender) props.emissiveRendering((state, getter, pos) -> true);
+        if (builder.emissiveRender) props.emissiveRendering((state) -> true);
         if (builder.requiresTool) props.requiresCorrectToolForDrops();
         if (builder.conductsRedstone != null) props.isRedstoneConductor(builder.conductsRedstone);
         if (builder.entitySpawnPredicate != null) props.isValidSpawn(builder.entitySpawnPredicate);

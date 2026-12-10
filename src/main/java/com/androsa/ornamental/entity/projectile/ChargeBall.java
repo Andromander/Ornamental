@@ -47,7 +47,7 @@ public class ChargeBall extends AbstractHurtingProjectile {
             DamageSource source = new DamageSource(level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(ModTags.DamageTypes.SHOCKED), this, owner);
             target.hurt(source, 5.0F);
             if (target instanceof LivingEntity) {
-                ((LivingEntity) target).knockback(0.8F, Mth.sin(this.getYRot() * ((float)Math.PI / 180F)), -Mth.cos(this.getYRot() * ((float)Math.PI / 180F)));
+                ((LivingEntity) target).knockback(0.8F, Mth.sin(this.getYRot() * ((float)Math.PI / 180F)), -Mth.cos(this.getYRot() * ((float)Math.PI / 180F)), source, 5.0F);
             }
         }
     }

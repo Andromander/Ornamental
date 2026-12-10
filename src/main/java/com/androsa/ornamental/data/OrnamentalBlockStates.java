@@ -85,10 +85,10 @@ public class OrnamentalBlockStates extends OrnamentalBlockStateProvider {
         slabBasic(ModBlocks.blue_ice_slab, () -> Blocks.BLUE_ICE);
         slabBasic(ModBlocks.netherite_slab, () -> Blocks.NETHERITE_BLOCK);
         slabBasic(ModBlocks.amethyst_slab, () -> Blocks.AMETHYST_BLOCK);
-        slabBasic(ModBlocks.copper_slab, () -> Blocks.COPPER_BLOCK);
-        slabBasic(ModBlocks.exposed_copper_slab, () -> Blocks.EXPOSED_COPPER);
-        slabBasic(ModBlocks.weathered_copper_slab, () -> Blocks.WEATHERED_COPPER);
-        slabBasic(ModBlocks.oxidized_copper_slab, () -> Blocks.OXIDIZED_COPPER);
+        slabBasic(ModBlocks.copper_slab, () -> Blocks.COPPER_BLOCK.weathering().unaffected());
+        slabBasic(ModBlocks.exposed_copper_slab, () -> Blocks.COPPER_BLOCK.weathering().exposed());
+        slabBasic(ModBlocks.weathered_copper_slab, () -> Blocks.COPPER_BLOCK.weathering().weathered());
+        slabBasic(ModBlocks.oxidized_copper_slab, () -> Blocks.COPPER_BLOCK.weathering().oxidized());
         slabModel(ModBlocks.magma_slab, () -> Blocks.MAGMA_BLOCK, "magma");
         slabBasic(ModBlocks.calcite_slab, () -> Blocks.CALCITE);
 
@@ -250,16 +250,16 @@ public class OrnamentalBlockStates extends OrnamentalBlockStateProvider {
         poleBasic(ModBlocks.blue_ice_pole, () -> Blocks.BLUE_ICE, "blue_ice");
         poleBasic(ModBlocks.netherite_pole, () -> Blocks.NETHERITE_BLOCK, "netherite_block");
         poleBasic(ModBlocks.amethyst_pole, () -> Blocks.AMETHYST_BLOCK, "amethyst_block");
-        poleBasic(ModBlocks.copper_pole, () -> Blocks.COPPER_BLOCK, "copper_block");
-        poleBasic(ModBlocks.exposed_copper_pole, () -> Blocks.EXPOSED_COPPER, "exposed_copper");
-        poleBasic(ModBlocks.weathered_copper_pole, () -> Blocks.WEATHERED_COPPER, "weathered_copper");
-        poleBasic(ModBlocks.oxidized_copper_pole, () -> Blocks.OXIDIZED_COPPER, "oxidized_copper");
+        poleBasic(ModBlocks.copper_pole, () -> Blocks.COPPER_BLOCK.weathering().unaffected(), "copper_block");
+        poleBasic(ModBlocks.exposed_copper_pole, () -> Blocks.COPPER_BLOCK.weathering().exposed(), "exposed_copper");
+        poleBasic(ModBlocks.weathered_copper_pole, () -> Blocks.COPPER_BLOCK.weathering().weathered(), "weathered_copper");
+        poleBasic(ModBlocks.oxidized_copper_pole, () -> Blocks.COPPER_BLOCK.weathering().oxidized(), "oxidized_copper");
         poleBasic(ModBlocks.magma_pole, () -> Blocks.MAGMA_BLOCK, "magma");
         poleBasic(ModBlocks.calcite_pole, () -> Blocks.CALCITE, "calcite");
-        poleBasic(ModBlocks.cut_copper_pole, () -> Blocks.CUT_COPPER, "cut_copper");
-        poleBasic(ModBlocks.exposed_cut_copper_pole, () -> Blocks.EXPOSED_CUT_COPPER, "exposed_cut_copper");
-        poleBasic(ModBlocks.weathered_cut_copper_pole, () -> Blocks.WEATHERED_CUT_COPPER, "weathered_cut_copper");
-        poleBasic(ModBlocks.oxidized_cut_copper_pole, () -> Blocks.OXIDIZED_CUT_COPPER, "oxidized_cut_copper");
+        poleBasic(ModBlocks.cut_copper_pole, () -> Blocks.CUT_COPPER.weathering().unaffected(), "cut_copper");
+        poleBasic(ModBlocks.exposed_cut_copper_pole, () -> Blocks.CUT_COPPER.weathering().exposed(), "exposed_cut_copper");
+        poleBasic(ModBlocks.weathered_cut_copper_pole, () -> Blocks.CUT_COPPER.weathering().weathered(), "weathered_cut_copper");
+        poleBasic(ModBlocks.oxidized_cut_copper_pole, () -> Blocks.CUT_COPPER.weathering().oxidized(), "oxidized_cut_copper");
 
         beamBasic(ModBlocks.iron_beam, () -> Blocks.IRON_BLOCK, "iron_block");
         beamBasic(ModBlocks.gold_beam, () -> Blocks.GOLD_BLOCK, "gold_block");
@@ -286,16 +286,16 @@ public class OrnamentalBlockStates extends OrnamentalBlockStateProvider {
         beamBasic(ModBlocks.blue_ice_beam, () -> Blocks.BLUE_ICE, "blue_ice");
         beamBasic(ModBlocks.netherite_beam, () -> Blocks.NETHERITE_BLOCK, "netherite_block");
         beamBasic(ModBlocks.amethyst_beam, () -> Blocks.AMETHYST_BLOCK, "amethyst_block");
-        beamBasic(ModBlocks.copper_beam, () -> Blocks.COPPER_BLOCK, "copper_block");
-        beamBasic(ModBlocks.exposed_copper_beam, () -> Blocks.EXPOSED_COPPER, "exposed_copper");
-        beamBasic(ModBlocks.weathered_copper_beam, () -> Blocks.WEATHERED_COPPER, "weathered_copper");
-        beamBasic(ModBlocks.oxidized_copper_beam, () -> Blocks.OXIDIZED_COPPER, "oxidized_copper");
+        beamBasic(ModBlocks.copper_beam, () -> Blocks.COPPER_BLOCK.weathering().unaffected(), "copper_block");
+        beamBasic(ModBlocks.exposed_copper_beam, () -> Blocks.COPPER_BLOCK.weathering().exposed(), "exposed_copper");
+        beamBasic(ModBlocks.weathered_copper_beam, () -> Blocks.COPPER_BLOCK.weathering().weathered(), "weathered_copper");
+        beamBasic(ModBlocks.oxidized_copper_beam, () -> Blocks.COPPER_BLOCK.weathering().oxidized(), "oxidized_copper");
         beamBasic(ModBlocks.magma_beam, () -> Blocks.MAGMA_BLOCK, "magma");
         beamBasic(ModBlocks.calcite_beam, () -> Blocks.CALCITE, "calcite");
-        beamBasic(ModBlocks.cut_copper_beam, () -> Blocks.CUT_COPPER, "cut_copper");
-        beamBasic(ModBlocks.exposed_cut_copper_beam, () -> Blocks.EXPOSED_CUT_COPPER, "exposed_cut_copper");
-        beamBasic(ModBlocks.weathered_cut_copper_beam, () -> Blocks.WEATHERED_CUT_COPPER, "weathered_cut_copper");
-        beamBasic(ModBlocks.oxidized_cut_copper_beam, () -> Blocks.OXIDIZED_CUT_COPPER, "oxidized_cut_copper");
+        beamBasic(ModBlocks.cut_copper_beam, () -> Blocks.CUT_COPPER.weathering().unaffected(), "cut_copper");
+        beamBasic(ModBlocks.exposed_cut_copper_beam, () -> Blocks.CUT_COPPER.weathering().exposed(), "exposed_cut_copper");
+        beamBasic(ModBlocks.weathered_cut_copper_beam, () -> Blocks.CUT_COPPER.weathering().weathered(), "weathered_cut_copper");
+        beamBasic(ModBlocks.oxidized_cut_copper_beam, () -> Blocks.CUT_COPPER.weathering().oxidized(), "oxidized_cut_copper");
 
         wallBasic(ModBlocks.iron_wall, "iron_block");
         wallBasic(ModBlocks.gold_wall, "gold_block");

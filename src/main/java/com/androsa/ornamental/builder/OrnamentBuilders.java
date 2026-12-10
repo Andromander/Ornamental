@@ -7,6 +7,7 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Items;
@@ -312,7 +313,7 @@ public class OrnamentBuilders {
             .notSolid()
             .doBreakableBlockCull()
             .setRedstoneConduction((state, reader, pos) -> false)
-            .setCanEntitySpawn((state, reader, pos, type) -> type == EntityType.POLAR_BEAR && state.isFaceSturdy(reader, pos, Direction.UP))
+            .setCanEntitySpawn((state, reader, pos, type) -> type == EntityTypes.POLAR_BEAR && state.isFaceSturdy(reader, pos, Direction.UP))
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder PACKED_ICE = new OrnamentBuilder("packed_ice")
@@ -359,7 +360,7 @@ public class OrnamentBuilders {
             .mapColor(MapColor.COLOR_ORANGE)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
-            .stairBaseBlock(() -> Blocks.COPPER_BLOCK)
+            .stairBaseBlock(() -> Blocks.COPPER_BLOCK.weathering().unaffected())
             .saddledoorSounds(SoundEvents.COPPER_TRAPDOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE)
             .blockSetType(BlockSetType.COPPER)
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
@@ -368,7 +369,7 @@ public class OrnamentBuilders {
             .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
-            .stairBaseBlock(() -> Blocks.EXPOSED_COPPER)
+            .stairBaseBlock(() -> Blocks.COPPER_BLOCK.weathering().exposed())
             .saddledoorSounds(SoundEvents.COPPER_TRAPDOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE)
             .blockSetType(new BlockSetBuilder("exposed_copper")
                     .openByHand()
@@ -385,7 +386,7 @@ public class OrnamentBuilders {
             .mapColor(MapColor.WARPED_STEM)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
-            .stairBaseBlock(() -> Blocks.WEATHERED_COPPER)
+            .stairBaseBlock(() -> Blocks.COPPER_BLOCK.weathering().weathered())
             .saddledoorSounds(SoundEvents.COPPER_TRAPDOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE)
             .blockSetType(new BlockSetBuilder("weathered_copper")
                     .openByHand()
@@ -402,7 +403,7 @@ public class OrnamentBuilders {
             .mapColor(MapColor.WARPED_NYLIUM)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
-            .stairBaseBlock(() -> Blocks.OXIDIZED_COPPER)
+            .stairBaseBlock(() -> Blocks.COPPER_BLOCK.weathering().oxidized())
             .saddledoorSounds(SoundEvents.COPPER_TRAPDOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE)
             .blockSetType(new BlockSetBuilder("oxidized_copper")
                     .openByHand()
@@ -472,7 +473,7 @@ public class OrnamentBuilders {
             .mapColor(MapColor.COLOR_ORANGE)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
-            .stairBaseBlock(() -> Blocks.COPPER_BLOCK)
+            .stairBaseBlock(() -> Blocks.CUT_COPPER.weathering().unaffected())
             .saddledoorSounds(SoundEvents.COPPER_TRAPDOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE)
             .blockSetType(new BlockSetBuilder("cut_copper")
                     .openByHand()
@@ -490,7 +491,7 @@ public class OrnamentBuilders {
             .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
-            .stairBaseBlock(() -> Blocks.EXPOSED_COPPER)
+            .stairBaseBlock(() -> Blocks.CUT_COPPER.weathering().exposed())
             .saddledoorSounds(SoundEvents.COPPER_TRAPDOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE)
             .blockSetType(new BlockSetBuilder("exposed_cut_copper")
                     .openByHand()
@@ -508,7 +509,7 @@ public class OrnamentBuilders {
             .mapColor(MapColor.WARPED_STEM)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
-            .stairBaseBlock(() -> Blocks.WEATHERED_COPPER)
+            .stairBaseBlock(() -> Blocks.CUT_COPPER.weathering().weathered())
             .saddledoorSounds(SoundEvents.COPPER_TRAPDOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE)
             .blockSetType(new BlockSetBuilder("weathered_cut_copper")
                     .openByHand()
@@ -526,7 +527,7 @@ public class OrnamentBuilders {
             .mapColor(MapColor.WARPED_NYLIUM)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
-            .stairBaseBlock(() -> Blocks.OXIDIZED_COPPER)
+            .stairBaseBlock(() -> Blocks.CUT_COPPER.weathering().oxidized())
             .saddledoorSounds(SoundEvents.COPPER_TRAPDOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE)
             .blockSetType(new BlockSetBuilder("oxidized_cut_copper")
                     .openByHand()

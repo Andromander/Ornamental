@@ -54,7 +54,7 @@ public class ObsidianGolem extends OrnamentalGolem {
     }
 
     @Override
-    public void knockback(double strength, double x, double z) {
+    public void knockback(double strength, double x, double z, DamageSource source, float damage) {
     }
 
     @Override

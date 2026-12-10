@@ -7,17 +7,11 @@ import com.androsa.ornamental.registry.ModCreativeTabs;
 import com.androsa.ornamental.registry.ModEntities;
 import com.androsa.ornamental.registry.ModParticles;
 import com.androsa.ornamental.registry.handler.RemapHandler;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
-import java.util.concurrent.CompletableFuture;
 
 @Mod(OrnamentalMod.MODID)
 public class OrnamentalMod {
@@ -38,21 +32,12 @@ public class OrnamentalMod {
     }
 
     public void clientData(GatherDataEvent.Client event) {
-        DataGenerator generator = event.getGenerator();
-        PackOutput output = generator.getPackOutput();
-
-        generator.addProvider(true, new OrnamentalModelProvider(output));
+        event.createProvider(OrnamentalModelProvider::new);
     }
 
     public void serverData(GatherDataEvent.Server event) {
-        DataGenerator generator = event.getGenerator();
-        PackOutput output = generator.getPackOutput();
-        CompletableFuture<HolderLookup.Provider> provider = event.getLookupProvider();
-
-        generator.addProvider(true, new OrnamentalLootTables(output, provider));
-        generator.addProvider(true, new OrnamentalRecipes.Runner(output, provider));
-        BlockTagsProvider blockTags = new OrnamentalBlockTags(output, provider);
-        generator.addProvider(true, blockTags);
-        generator.addProvider(true, new OrnamentalItemTags(output, provider, blockTags));
+        event.createProvider(OrnamentalLootTables::new);
+        event.createProvider(OrnamentalRecipes.Runner::new);
+        event.createBlockAndItemTags(OrnamentalBlockTags::new, OrnamentalItemTags::new);
     }
 }
