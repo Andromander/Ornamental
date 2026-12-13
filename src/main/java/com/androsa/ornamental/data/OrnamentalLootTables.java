@@ -5,7 +5,6 @@ import com.androsa.ornamental.registry.ModEntities;
 import com.androsa.ornamental.data.provider.GolemLootTableProvider;
 import com.androsa.ornamental.data.provider.OrnamentLootTableProvider;
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableSet;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.data.PackOutput;
@@ -440,34 +439,6 @@ public class OrnamentalLootTables extends LootTableProvider {
     }
 
     public static class EntityTables extends GolemLootTableProvider {
-
-        private static final Set<EntityType<?>> ALLOWED_ENTITIES = ImmutableSet.of(
-                ModEntities.GOLD_GOLEM.get(),
-                ModEntities.DIAMOND_GOLEM.get(),
-                ModEntities.EMERALD_GOLEM.get(),
-                ModEntities.LAPIS_GOLEM.get(),
-                ModEntities.OBSIDIAN_GOLEM.get(),
-                ModEntities.COAL_GOLEM.get(),
-                ModEntities.REDSTONE_GOLEM.get(),
-                ModEntities.CLAY_GOLEM.get(),
-                ModEntities.DIRT_GOLEM.get(),
-                ModEntities.GRASS_GOLEM.get(),
-                ModEntities.HAY_GOLEM.get(),
-                ModEntities.PATH_GOLEM.get(),
-                ModEntities.BRICK_GOLEM.get(),
-                ModEntities.QUARTZ_GOLEM.get(),
-                ModEntities.BONE_GOLEM.get(),
-                ModEntities.NETHER_BRICK_GOLEM.get(),
-                ModEntities.RED_NETHER_BRICK_GOLEM.get(),
-                ModEntities.ICE_GOLEM.get(),
-                ModEntities.PACKED_ICE_GOLEM.get(),
-                ModEntities.BLUE_ICE_GOLEM.get(),
-                ModEntities.NETHERITE_GOLEM.get(),
-                ModEntities.AMETHYST_GOLEM.get(),
-                ModEntities.COPPER_GOLEM.get(),
-                ModEntities.MAGMA_GOLEM.get(),
-                ModEntities.CALCITE_GOLEM.get()
-        );
 
         protected EntityTables(HolderLookup.Provider provider) {
             super(FeatureFlags.REGISTRY.allFlags(), provider);
