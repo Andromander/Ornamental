@@ -62,7 +62,7 @@ Ornamental addon guide coming soon...
 ## License
 All Rights Reserved.
 
-All code within `src/main/java/` is protected under All Rights Reserved. This applies to any code that have been committed as of January 1st, 2027.
+All code within `src/main/java/` is protected under All Rights Reserved. This applies to any code that have been committed as of [January 1st, 2027](https://github.com/Andromander/Ornamental/commit/293a54009bd29bbf2241a1fb7e9cce520b1b1a15).
 
 All textures within `src/main/resources/assets/ornaments/textures` are protected under All Rights Reserved. No license have been applied until now and have always been protected under All Rights Reserved.
 
