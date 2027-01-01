@@ -1,7 +1,7 @@
 modLoader="javafml" #mandatory
 loaderVersion="${loader_version_range}" #mandatory
 issueTrackerURL="https://github.com/Andromander/Ornamental/issues" #optional
-license="GNU Lesser General Public v3"
+license="All Rights Reserved"
 
 # A list of mods - how many allowed here is determined by the individual mod loader
 [[mods]] #mandatory

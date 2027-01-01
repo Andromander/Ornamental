@@ -27,11 +27,17 @@ Supported Materials:
 * Packed Ice
 * Blue Ice
 * Netherite
-* Amethyst
 * Copper
 * Exposed Copper
 * Weathered Copper
 * Oxidized Copper
+* Amethyst
+* Calcite
+* Magma
+* Cut Copper
+* Exposed Cut Copper
+* Weathered Cut Copper
+* Oxidized Cut Copper
 
 Want a new material supported? Make a suggestion in the Issues tab.
 Note: some suggested features may be moved to the sister mod, Ornamental: Unusually Decorative.
@@ -47,7 +53,23 @@ Supported Ornaments:
 * Beams (new block by Ornamental)
 * Walls
 * Saddle Doors (new block by Ornamental)
+* Support (new block by Ornamental)
 
 Want a new ornament supported? Make a suggestion in the Issues tab.
 
 Ornamental addon guide coming soon...
+
+## License
+All Rights Reserved.
+
+All code within `src/main/java/` is protected under All Rights Reserved. This applies to any code that have been committed as of January 1st, 2027.
+
+All textures within `src/main/resources/assets/ornaments/textures` are protected under All Rights Reserved. No license have been applied until now and have always been protected under All Rights Reserved.
+
+Any addons for Ornamental are permitted to use this mod's source to create addons. You may not use an Ornamental addon to:
+* Port this mod to any other mod loader or game version.
+* Port this mod to another platform.
+* Redistribute the textures provided by the mod.
+* Use this mod for training purposes in an LLM or generative model. The source is provided for human use only.
+* Use the addon that is otherwise not permitted under All Rights Reserved.
+
