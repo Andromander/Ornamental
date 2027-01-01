@@ -333,7 +333,7 @@ public class OrnamentalBlockStates extends OrnamentalBlockStateProvider {
         MultiVariant top = BlockModelGenerators.plainVariant(key.withPath(s -> dir + s + "_top"));
         MultiVariant open = BlockModelGenerators.plainVariant(key.withPath(s -> dir + s + "_open"));
 
-        this.blockModels.blockStateOutput.accept(BlockModelGenerators.createTrapdoor(block.get(), bottom, top, open));
+        this.blockModels.blockStateOutput.accept(BlockModelGenerators.createTrapdoor(block.get(), top, bottom, open));
         if (tint) {
             blockModels.registerSimpleTintedItemModel(block.get(), inventory, new GrassColorSource());
         } else {
