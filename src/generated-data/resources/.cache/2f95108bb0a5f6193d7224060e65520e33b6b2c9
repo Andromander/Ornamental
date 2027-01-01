@@ -1,17 +1,17 @@
-// 26.2	2026-08-15T12:23:46.5090653	Tags for minecraft:item mod id ornamental
-12f42598a7647e0f951f4e2f22cad8f0616b5d86 data/c/tags/item/fences.json
+// 26.2	2027-01-01T10:50:51.4025219	Tags for minecraft:item mod id ornamental
+a7592bfb833f4e280fd6fc3587b8a790fed48ecd data/c/tags/item/fences.json
 1093f8414f853a1a8e40303befba8eee0df30812 data/c/tags/item/fences/nether_brick.json
-cb86fadd16d783c5c0f15c0ac99d15e63427b5e4 data/c/tags/item/fence_gates.json
+308f2d88b593de2fcf7470295da8f47b42071790 data/c/tags/item/fence_gates.json
 0145d2a0f73455a3958e1195e12a06dc24acc035 data/minecraft/tags/item/doors.json
-12f42598a7647e0f951f4e2f22cad8f0616b5d86 data/minecraft/tags/item/fences.json
-cb86fadd16d783c5c0f15c0ac99d15e63427b5e4 data/minecraft/tags/item/fence_gates.json
+a7592bfb833f4e280fd6fc3587b8a790fed48ecd data/minecraft/tags/item/fences.json
+308f2d88b593de2fcf7470295da8f47b42071790 data/minecraft/tags/item/fence_gates.json
 34a17aa4a6caaeab027393a913dac027cb5120dc data/minecraft/tags/item/piglin_loved.json
-66fc019f8a5a145ac6653c7d1fdeec542f5f3854 data/minecraft/tags/item/slabs.json
-7003a4ae6b457fae7149f70cf6f1b7ed1a82a07a data/minecraft/tags/item/stairs.json
+a258f4ff6bbd9bc9bab7943e566c0a0b13737709 data/minecraft/tags/item/slabs.json
+02891b027c344f6492242196b273a116eb722570 data/minecraft/tags/item/stairs.json
 e9f7583e6241efe2a016aefe3f266f730e159ade data/minecraft/tags/item/trapdoors.json
-786376a7efd4a57ad1d58c5cf9f0f2dfb883de32 data/minecraft/tags/item/walls.json
-d4e47693aeeec05e706b206b12503f6c70b653bc data/ornamental/tags/item/beams.json
-07a1e8402596c74e4bbfca6cc1eea01e228c0a37 data/ornamental/tags/item/poles.json
-ee7f7a3e194ffe1f0345101ab7b6b08aaf4f115c data/ornamental/tags/item/saddle_doors.json
+0c05c55bc405f5697ac78e5db02c38f3fbcae389 data/minecraft/tags/item/walls.json
+0207eb146f9584cecfc004abdb1ab3ba9d74ce31 data/ornamental/tags/item/beams.json
+30be62f4a77f862ce390baa230d0786f99b955b6 data/ornamental/tags/item/poles.json
+d5af5996ab00d29987cb491a017340f24c7add82 data/ornamental/tags/item/saddle_doors.json
 4647bd103e37b8d29df791308159e73eab0c5b61 data/ornamental/tags/item/supports.json
 fde0ef2ba2ccb14e74468b92e4872b08004353e1 data/ornamental/tags/item/support_fillers.json

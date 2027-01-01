@@ -1,6 +1,7 @@
 package com.androsa.ornamental.registry.handler;
 
 import com.androsa.ornamental.OrnamentalMod;
+import com.androsa.ornamental.builder.Ornament;
 import com.androsa.ornamental.entity.model.*;
 import com.androsa.ornamental.entity.renderer.*;
 import com.androsa.ornamental.particle.CastingParticle;
@@ -28,17 +29,17 @@ public class ClientEvents {
     @SubscribeEvent
     public static void blockColors(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(List.of(BlockTintSources.grassBlock()),
-                ModBlocks.grass_fence.get(),
-                ModBlocks.grass_fence_gate.get(),
-                ModBlocks.grass_slab.get(),
-                ModBlocks.grass_stairs.get(),
-                ModBlocks.grass_trapdoor.get(),
-                ModBlocks.grass_door.get(),
-                ModBlocks.grass_pole.get(),
-                ModBlocks.grass_beam.get(),
-                ModBlocks.grass_wall.get(),
-                ModBlocks.grass_saddle_door.get(),
-                ModBlocks.grass_support.get());
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.STAIR).get(),
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.SLAB).get(),
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.FENCE).get(),
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.TRAPDOOR).get(),
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.FENCE_GATE).get(),
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.DOOR).get(),
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.POLE).get(),
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.BEAM).get(),
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.WALL).get(),
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.SADDLE_DOOR).get(),
+                ModBlocks.GRASS_FAMILY.getOrnament(Ornament.SUPPORT).get());
     }
 
 //    @SubscribeEvent

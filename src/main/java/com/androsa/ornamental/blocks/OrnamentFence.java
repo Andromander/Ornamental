@@ -2,6 +2,7 @@ package com.androsa.ornamental.blocks;
 
 import com.androsa.ornamental.builder.BlockConverter;
 import com.androsa.ornamental.builder.OrnamentBuilder;
+import com.androsa.ornamental.builder.Ornament;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
@@ -139,7 +140,7 @@ public class OrnamentFence extends FenceBlock implements OrnamentalBlock {
         if (builder.convertPredicates != null) {
             for (BlockConverter converter : builder.convertPredicates) {
                 if (converter.predicate().test(state, worldIn, pos, player, hand, result)) {
-                    return changeBlock(stack, converter.list().get().get(2), converter.sound(), worldIn, pos, player, hand);
+                    return changeBlock(stack, converter.list().get().getOrnament(Ornament.FENCE), converter.sound(), worldIn, pos, player, hand);
                 }
             }
         }

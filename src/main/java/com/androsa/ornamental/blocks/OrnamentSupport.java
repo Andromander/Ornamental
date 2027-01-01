@@ -2,6 +2,7 @@ package com.androsa.ornamental.blocks;
 
 import com.androsa.ornamental.builder.BlockConverter;
 import com.androsa.ornamental.builder.OrnamentBuilder;
+import com.androsa.ornamental.builder.Ornament;
 import com.androsa.ornamental.registry.ModTags;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.MapCodec;
@@ -287,7 +288,7 @@ public class OrnamentSupport extends Block implements SimpleWaterloggedBlock, Or
         if (builder.convertPredicates != null) {
             for (BlockConverter converter : builder.convertPredicates) {
                 if (converter.predicate().test(state, level, pos, player, hand, result)) {
-                    return changeBlock(stack, converter.list().get().get(10), converter.sound(), level, pos, player, hand);
+                    return changeBlock(stack, converter.list().get().getOrnament(Ornament.SUPPORT), converter.sound(), level, pos, player, hand);
                 }
             }
         }

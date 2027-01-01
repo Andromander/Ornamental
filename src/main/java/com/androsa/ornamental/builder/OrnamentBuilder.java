@@ -3,6 +3,7 @@ package com.androsa.ornamental.builder;
 import com.androsa.ornamental.OrnamentalMod;
 import com.androsa.ornamental.registry.helper.MasterRegistryHelper;
 import com.google.common.collect.Lists;
+import com.google.common.collect.Sets;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.sounds.SoundEvent;
@@ -18,9 +19,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.common.enums.BubbleColumnDirection;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
@@ -32,7 +32,7 @@ import java.util.function.ToIntFunction;
  * HOW TO USE:<br>
  * 1. Create a new OrnamentBuilder, supplying a String for the name.<br>
  * 2. Follow the documentation provided by each method and call each appropriate one where required.<br>
- * 3. Once sufficiently created, pass through an Ornament block appropriately.<br><br>
+ * 3. Once sufficiently created, pass through registration in an OrnamentFamily.<br><br>
  *
  * Registration of the blocks can be done however you please.<br>
  * Field "name" can be used in conjunction with a block suffix to quickly create a registry name for ease of registration.<br>
@@ -45,6 +45,7 @@ public class OrnamentBuilder {
     ).apply(instance, OrnamentBuilder::new));
 
     public final String name;
+    public Set<Ornament> validOrnaments;
     public MapColor color = MapColor.NONE;
     public float hardness = 0.0F;
     public float resistance = 0.0F;
@@ -95,6 +96,7 @@ public class OrnamentBuilder {
     /**
      * A Copy Constructor for OrnamentBuilder. This calls {@link OrnamentBuilder#OrnamentBuilder(String)}, but will also copy all field values over.
      * In the event of extending OrnamentBuilder, use this to create properties for OrnamentBuilder.
+     * NOTE: Valid Ornaments are not copied intentionally. Each OrnamentBuilder should specify their own valid Ornaments.
      * @param builder The pre-defined OrnamentBuilder to use.
      */
     public OrnamentBuilder(OrnamentBuilder builder) {
@@ -137,6 +139,34 @@ public class OrnamentBuilder {
         this.extinguishes = builder.extinguishes;
         this.tickSchedule = builder.tickSchedule;
         this.tags = builder.tags;
+    }
+
+    /**
+     * A Set of Ornaments that can be registered.
+     * @param ornaments A Set containing all valid Ornaments.
+     */
+    public OrnamentBuilder validOrnaments(Set<Ornament> ornaments) {
+        this.validOrnaments = ornaments;
+        return this;
+    }
+
+    /**
+     * A Set of Ornaments that additionally provides Ornamental-exclusive blocks.
+     * @param ornaments A Set containing any valid Ornament not provided by default.
+     * @return
+     */
+    public OrnamentBuilder validWithDefaults(Set<Ornament> ornaments) {
+        HashSet<Ornament> defaults = Sets.newHashSet(Ornament.POLE, Ornament.BEAM, Ornament.SADDLE_DOOR, Ornament.SUPPORT);
+        defaults.addAll(ornaments);
+
+        return this.validOrnaments(defaults);
+    }
+
+    /**
+     * Marks all Ornaments as valid for registration.
+     */
+    public OrnamentBuilder validAll() {
+        return this.validWithDefaults(Sets.newHashSet(Ornament.STAIR, Ornament.SLAB, Ornament.FENCE, Ornament.TRAPDOOR, Ornament.FENCE_GATE, Ornament.DOOR, Ornament.WALL));
     }
 
     /**
@@ -413,7 +443,7 @@ public class OrnamentBuilder {
     }
 
     /**
-     * Sets if the block has emissive rendering. Used to enable {@link BlockBehaviour.Properties#emissiveRendering(BlockBehaviour.StatePredicate)}.
+     * Sets if the block has emissive rendering. Used to enable {@link BlockBehaviour.Properties#emissiveRendering(Predicate)}.
      */
     public OrnamentBuilder doEmissiveRendering() {
         this.emissiveRender = true;

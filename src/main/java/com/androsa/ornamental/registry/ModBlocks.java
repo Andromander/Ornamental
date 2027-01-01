@@ -5,8 +5,8 @@ import com.androsa.ornamental.builder.*;
 import com.androsa.ornamental.OrnamentalMod;
 import com.androsa.ornamental.data.OrnamentalBlockTags;
 import com.androsa.ornamental.data.OrnamentalItemTags;
+import com.androsa.ornamental.registry.helper.OrnamentFamily;
 import com.androsa.ornamental.registry.helper.RegistryHelper;
-import com.google.common.collect.Lists;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jspecify.annotations.NullMarked;
@@ -18,369 +18,80 @@ public class ModBlocks {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(OrnamentalMod.MODID);
     private static final RegistryHelper HELPER = new RegistryHelper(BLOCKS, ITEMS);
 
-    public static final DeferredBlock<OrnamentStair> iron_stairs = HELPER.stairs(OrnamentBuilders.IRON, HELPER.array(OrnamentalBlockTags.BEACON_BASES), Lists.newArrayList());
-    public static final DeferredBlock<OrnamentStair> gold_stairs = HELPER.stairs(OrnamentBuilders.GOLD, HELPER.array(OrnamentalBlockTags.BEACON_BASES), Lists.newArrayList());
-    public static final DeferredBlock<OrnamentStair> diamond_stairs = HELPER.stairs(OrnamentBuilders.DIAMOND, HELPER.array(OrnamentalBlockTags.BEACON_BASES), Lists.newArrayList());
-    public static final DeferredBlock<OrnamentStair> emerald_stairs = HELPER.stairs(OrnamentBuilders.EMERALD, HELPER.array(OrnamentalBlockTags.BEACON_BASES), Lists.newArrayList());
-    public static final DeferredBlock<OrnamentStair> lapis_stairs = HELPER.stairs(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentStair> obsidian_stairs = HELPER.stairs(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentStair> coal_stairs = HELPER.stairs(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentStair> redstone_stairs = HELPER.stairs(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentStair> missingno_stairs = HELPER.stairs(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentStair> clay_stairs = HELPER.stairs(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentStair> dirt_stairs = HELPER.stairs(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentStair> grass_stairs = HELPER.stairs(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentStair> hay_stairs = HELPER.stairs(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentStair> path_stairs = HELPER.stairs(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentStair> bone_stairs = HELPER.stairs(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentStair> snow_stairs = HELPER.stairs(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentStair> ice_stairs = HELPER.stairs(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentStair> packed_ice_stairs = HELPER.stairs(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentStair> blue_ice_stairs = HELPER.stairs(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentStair> netherite_stairs = HELPER.stairs(OrnamentBuilders.NETHERITE, HELPER.array(OrnamentalBlockTags.BEACON_BASES), Lists.newArrayList());
-    public static final DeferredBlock<OrnamentStair> amethyst_stairs = HELPER.stairs(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentStair> copper_stairs = HELPER.stairs(OrnamentBuilders.COPPER);
-    public static final DeferredBlock<OrnamentStair> exposed_copper_stairs = HELPER.stairs(OrnamentBuilders.EXPOSED_COPPER);
-    public static final DeferredBlock<OrnamentStair> weathered_copper_stairs = HELPER.stairs(OrnamentBuilders.WEATHERED_COPPER);
-    public static final DeferredBlock<OrnamentStair> oxidized_copper_stairs = HELPER.stairs(OrnamentBuilders.OXIDIZED_COPPER);
-    public static final DeferredBlock<OrnamentStair> magma_stairs = HELPER.stairs(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentStair> calcite_stairs = HELPER.stairs(OrnamentBuilders.CALCITE);
-
-    public static final DeferredBlock<OrnamentSlab> iron_slab = HELPER.slab(OrnamentBuilders.IRON);
-    public static final DeferredBlock<OrnamentSlab> gold_slab = HELPER.slab(OrnamentBuilders.GOLD);
-    public static final DeferredBlock<OrnamentSlab> diamond_slab = HELPER.slab(OrnamentBuilders.DIAMOND);
-    public static final DeferredBlock<OrnamentSlab> emerald_slab = HELPER.slab(OrnamentBuilders.EMERALD);
-    public static final DeferredBlock<OrnamentSlab> lapis_slab = HELPER.slab(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentSlab> obsidian_slab = HELPER.slab(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentSlab> coal_slab = HELPER.slab(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentSlab> redstone_slab = HELPER.slab(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentSlab> missingno_slab = HELPER.slab(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentSlab> clay_slab = HELPER.slab(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentSlab> dirt_slab = HELPER.slab(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentSlab> grass_slab = HELPER.slab(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentSlab> hay_slab = HELPER.slab(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentSlab> path_slab = HELPER.slab(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentSlab> bone_slab = HELPER.slab(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentSlab> snow_slab = HELPER.slab(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentSlab> ice_slab = HELPER.slab(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentSlab> packed_ice_slab = HELPER.slab(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentSlab> blue_ice_slab = HELPER.slab(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentSlab> netherite_slab = HELPER.slab(OrnamentBuilders.NETHERITE);
-    public static final DeferredBlock<OrnamentSlab> amethyst_slab = HELPER.slab(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentSlab> copper_slab = HELPER.slab(OrnamentBuilders.COPPER);
-    public static final DeferredBlock<OrnamentSlab> exposed_copper_slab = HELPER.slab(OrnamentBuilders.EXPOSED_COPPER);
-    public static final DeferredBlock<OrnamentSlab> weathered_copper_slab = HELPER.slab(OrnamentBuilders.WEATHERED_COPPER);
-    public static final DeferredBlock<OrnamentSlab> oxidized_copper_slab = HELPER.slab(OrnamentBuilders.OXIDIZED_COPPER);
-    public static final DeferredBlock<OrnamentSlab> magma_slab = HELPER.slab(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentSlab> calcite_slab = HELPER.slab(OrnamentBuilders.CALCITE);
-
-    public static final DeferredBlock<OrnamentFence> iron_fence = HELPER.fence(OrnamentBuilders.IRON);
-    public static final DeferredBlock<OrnamentFence> gold_fence = HELPER.fence(OrnamentBuilders.GOLD);
-    public static final DeferredBlock<OrnamentFence> diamond_fence = HELPER.fence(OrnamentBuilders.DIAMOND);
-    public static final DeferredBlock<OrnamentFence> emerald_fence = HELPER.fence(OrnamentBuilders.EMERALD);
-    public static final DeferredBlock<OrnamentFence> lapis_fence = HELPER.fence(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentFence> obsidian_fence = HELPER.fence(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentFence> coal_fence = HELPER.fence(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentFence> redstone_fence = HELPER.fence(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentFence> missingno_fence = HELPER.fence(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentFence> clay_fence = HELPER.fence(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentFence> dirt_fence = HELPER.fence(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentFence> grass_fence = HELPER.fence(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentFence> hay_fence = HELPER.fence(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentFence> path_fence = HELPER.fence(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentFence> brick_fence = HELPER.fence(OrnamentBuilders.BRICK);
-    public static final DeferredBlock<OrnamentFence> quartz_fence = HELPER.fence(OrnamentBuilders.QUARTZ);
-    public static final DeferredBlock<OrnamentFence> bone_fence = HELPER.fence(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentFence> red_nether_brick_fence = HELPER.fence(OrnamentBuilders.RED_NETHER_BRICK, HELPER.array(OrnamentalBlockTags.NETHER_BRICK_FENCE), HELPER.array(OrnamentalItemTags.NETHER_BRICK_FENCES));
-    public static final DeferredBlock<OrnamentFence> snow_fence = HELPER.fence(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentFence> ice_fence = HELPER.fence(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentFence> packed_ice_fence = HELPER.fence(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentFence> blue_ice_fence = HELPER.fence(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentFence> netherite_fence = HELPER.fence(OrnamentBuilders.NETHERITE);
-    public static final DeferredBlock<OrnamentFence> amethyst_fence = HELPER.fence(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentFence> copper_fence = HELPER.fence(OrnamentBuilders.COPPER);
-    public static final DeferredBlock<OrnamentFence> exposed_copper_fence = HELPER.fence(OrnamentBuilders.EXPOSED_COPPER);
-    public static final DeferredBlock<OrnamentFence> weathered_copper_fence = HELPER.fence(OrnamentBuilders.WEATHERED_COPPER);
-    public static final DeferredBlock<OrnamentFence> oxidized_copper_fence = HELPER.fence(OrnamentBuilders.OXIDIZED_COPPER);
-    public static final DeferredBlock<OrnamentFence> magma_fence = HELPER.fence(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentFence> calcite_fence = HELPER.fence(OrnamentBuilders.CALCITE);
-    public static final DeferredBlock<OrnamentFence> cut_copper_fence = HELPER.fence(OrnamentBuilders.CUT_COPPER);
-    public static final DeferredBlock<OrnamentFence> exposed_cut_copper_fence = HELPER.fence(OrnamentBuilders.EXPOSED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentFence> weathered_cut_copper_fence = HELPER.fence(OrnamentBuilders.WEATHERED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentFence> oxidized_cut_copper_fence = HELPER.fence(OrnamentBuilders.OXIDIZED_CUT_COPPER);
-
-    public static final DeferredBlock<OrnamentTrapDoor> gold_trapdoor = HELPER.trapdoor(OrnamentBuilders.GOLD);
-    public static final DeferredBlock<OrnamentTrapDoor> diamond_trapdoor = HELPER.trapdoor(OrnamentBuilders.DIAMOND);
-    public static final DeferredBlock<OrnamentTrapDoor> emerald_trapdoor = HELPER.trapdoor(OrnamentBuilders.EMERALD);
-    public static final DeferredBlock<OrnamentTrapDoor> lapis_trapdoor = HELPER.trapdoor(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentTrapDoor> obsidian_trapdoor = HELPER.trapdoor(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentTrapDoor> coal_trapdoor = HELPER.trapdoor(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentTrapDoor> redstone_trapdoor = HELPER.trapdoor(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentTrapDoor> missingno_trapdoor = HELPER.trapdoor(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentTrapDoor> clay_trapdoor = HELPER.trapdoor(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentTrapDoor> dirt_trapdoor = HELPER.trapdoor(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentTrapDoor> grass_trapdoor = HELPER.trapdoor(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentTrapDoor> hay_trapdoor = HELPER.trapdoor(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentTrapDoor> path_trapdoor = HELPER.trapdoor(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentTrapDoor> brick_trapdoor = HELPER.trapdoor(OrnamentBuilders.BRICK);
-    public static final DeferredBlock<OrnamentTrapDoor> quartz_trapdoor = HELPER.trapdoor(OrnamentBuilders.QUARTZ);
-    public static final DeferredBlock<OrnamentTrapDoor> bone_trapdoor = HELPER.trapdoor(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentTrapDoor> nether_brick_trapdoor = HELPER.trapdoor(OrnamentBuilders.NETHER_BRICK);
-    public static final DeferredBlock<OrnamentTrapDoor> red_nether_brick_trapdoor = HELPER.trapdoor(OrnamentBuilders.RED_NETHER_BRICK);
-    public static final DeferredBlock<OrnamentTrapDoor> snow_trapdoor = HELPER.trapdoor(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentTrapDoor> ice_trapdoor = HELPER.trapdoor(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentTrapDoor> packed_ice_trapdoor = HELPER.trapdoor(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentTrapDoor> blue_ice_trapdoor = HELPER.trapdoor(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentTrapDoor> netherite_trapdoor = HELPER.trapdoor(OrnamentBuilders.NETHERITE);
-    public static final DeferredBlock<OrnamentTrapDoor> amethyst_trapdoor = HELPER.trapdoor(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentTrapDoor> magma_trapdoor = HELPER.trapdoor(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentTrapDoor> calcite_trapdoor = HELPER.trapdoor(OrnamentBuilders.CALCITE);
-    public static final DeferredBlock<OrnamentTrapDoor> cut_copper_trapdoor = HELPER.trapdoor(OrnamentBuilders.CUT_COPPER);
-    public static final DeferredBlock<OrnamentTrapDoor> exposed_cut_copper_trapdoor = HELPER.trapdoor(OrnamentBuilders.EXPOSED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentTrapDoor> weathered_cut_copper_trapdoor = HELPER.trapdoor(OrnamentBuilders.WEATHERED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentTrapDoor> oxidized_cut_copper_trapdoor = HELPER.trapdoor(OrnamentBuilders.OXIDIZED_CUT_COPPER);
-
-    public static final DeferredBlock<OrnamentFenceGate> iron_fence_gate = HELPER.fencegate(OrnamentBuilders.IRON);
-    public static final DeferredBlock<OrnamentFenceGate> gold_fence_gate = HELPER.fencegate(OrnamentBuilders.GOLD);
-    public static final DeferredBlock<OrnamentFenceGate> diamond_fence_gate = HELPER.fencegate(OrnamentBuilders.DIAMOND);
-    public static final DeferredBlock<OrnamentFenceGate> emerald_fence_gate = HELPER.fencegate(OrnamentBuilders.EMERALD);
-    public static final DeferredBlock<OrnamentFenceGate> lapis_fence_gate = HELPER.fencegate(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentFenceGate> obsidian_fence_gate = HELPER.fencegate(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentFenceGate> coal_fence_gate = HELPER.fencegate(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentFenceGate> redstone_fence_gate = HELPER.fencegate(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentFenceGate> missingno_fence_gate = HELPER.fencegate(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentFenceGate> clay_fence_gate = HELPER.fencegate(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentFenceGate> dirt_fence_gate = HELPER.fencegate(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentFenceGate> grass_fence_gate = HELPER.fencegate(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentFenceGate> hay_fence_gate = HELPER.fencegate(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentFenceGate> path_fence_gate = HELPER.fencegate(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentFenceGate> brick_fence_gate = HELPER.fencegate(OrnamentBuilders.BRICK);
-    public static final DeferredBlock<OrnamentFenceGate> quartz_fence_gate = HELPER.fencegate(OrnamentBuilders.QUARTZ);
-    public static final DeferredBlock<OrnamentFenceGate> bone_fence_gate = HELPER.fencegate(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentFenceGate> nether_brick_fence_gate = HELPER.fencegate(OrnamentBuilders.NETHER_BRICK);
-    public static final DeferredBlock<OrnamentFenceGate> red_nether_brick_fence_gate = HELPER.fencegate(OrnamentBuilders.RED_NETHER_BRICK);
-    public static final DeferredBlock<OrnamentFenceGate> snow_fence_gate = HELPER.fencegate(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentFenceGate> ice_fence_gate = HELPER.fencegate(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentFenceGate> packed_ice_fence_gate = HELPER.fencegate(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentFenceGate> blue_ice_fence_gate = HELPER.fencegate(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentFenceGate> netherite_fence_gate = HELPER.fencegate(OrnamentBuilders.NETHERITE);
-    public static final DeferredBlock<OrnamentFenceGate> amethyst_fence_gate = HELPER.fencegate(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentFenceGate> copper_fence_gate = HELPER.fencegate(OrnamentBuilders.COPPER);
-    public static final DeferredBlock<OrnamentFenceGate> exposed_copper_fence_gate = HELPER.fencegate(OrnamentBuilders.EXPOSED_COPPER);
-    public static final DeferredBlock<OrnamentFenceGate> weathered_copper_fence_gate = HELPER.fencegate(OrnamentBuilders.WEATHERED_COPPER);
-    public static final DeferredBlock<OrnamentFenceGate> oxidized_copper_fence_gate = HELPER.fencegate(OrnamentBuilders.OXIDIZED_COPPER);
-    public static final DeferredBlock<OrnamentFenceGate> magma_fence_gate = HELPER.fencegate(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentFenceGate> calcite_fence_gate = HELPER.fencegate(OrnamentBuilders.CALCITE);
-    public static final DeferredBlock<OrnamentFenceGate> cut_copper_fence_gate = HELPER.fencegate(OrnamentBuilders.CUT_COPPER);
-    public static final DeferredBlock<OrnamentFenceGate> exposed_cut_copper_fence_gate = HELPER.fencegate(OrnamentBuilders.EXPOSED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentFenceGate> weathered_cut_copper_fence_gate = HELPER.fencegate(OrnamentBuilders.WEATHERED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentFenceGate> oxidized_cut_copper_fence_gate = HELPER.fencegate(OrnamentBuilders.OXIDIZED_CUT_COPPER);
-
-    public static final DeferredBlock<OrnamentDoor> gold_door = HELPER.door(OrnamentBuilders.GOLD);
-    public static final DeferredBlock<OrnamentDoor> diamond_door = HELPER.door(OrnamentBuilders.DIAMOND);
-    public static final DeferredBlock<OrnamentDoor> emerald_door = HELPER.door(OrnamentBuilders.EMERALD);
-    public static final DeferredBlock<OrnamentDoor> lapis_door = HELPER.door(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentDoor> obsidian_door = HELPER.door(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentDoor> coal_door = HELPER.door(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentDoor> redstone_door = HELPER.door(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentDoor> missingno_door = HELPER.door(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentDoor> clay_door = HELPER.door(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentDoor> dirt_door = HELPER.door(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentDoor> grass_door = HELPER.door(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentDoor> hay_door = HELPER.door(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentDoor> path_door = HELPER.door(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentDoor> brick_door = HELPER.door(OrnamentBuilders.BRICK);
-    public static final DeferredBlock<OrnamentDoor> quartz_door = HELPER.door(OrnamentBuilders.QUARTZ);
-    public static final DeferredBlock<OrnamentDoor> bone_door = HELPER.door(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentDoor> nether_brick_door = HELPER.door(OrnamentBuilders.NETHER_BRICK);
-    public static final DeferredBlock<OrnamentDoor> red_nether_brick_door = HELPER.door(OrnamentBuilders.RED_NETHER_BRICK);
-    public static final DeferredBlock<OrnamentDoor> snow_door = HELPER.door(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentDoor> ice_door = HELPER.door(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentDoor> packed_ice_door = HELPER.door(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentDoor> blue_ice_door = HELPER.door(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentDoor> netherite_door = HELPER.door(OrnamentBuilders.NETHERITE);
-    public static final DeferredBlock<OrnamentDoor> amethyst_door = HELPER.door(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentDoor> magma_door = HELPER.door(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentDoor> calcite_door = HELPER.door(OrnamentBuilders.CALCITE);
-    public static final DeferredBlock<OrnamentDoor> cut_copper_door = HELPER.door(OrnamentBuilders.CUT_COPPER);
-    public static final DeferredBlock<OrnamentDoor> exposed_cut_copper_door = HELPER.door(OrnamentBuilders.EXPOSED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentDoor> weathered_cut_copper_door = HELPER.door(OrnamentBuilders.WEATHERED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentDoor> oxidized_cut_copper_door = HELPER.door(OrnamentBuilders.OXIDIZED_CUT_COPPER);
-
-    public static final DeferredBlock<OrnamentPole> iron_pole = HELPER.pole(OrnamentBuilders.IRON);
-    public static final DeferredBlock<OrnamentPole> gold_pole = HELPER.pole(OrnamentBuilders.GOLD);
-    public static final DeferredBlock<OrnamentPole> diamond_pole = HELPER.pole(OrnamentBuilders.DIAMOND);
-    public static final DeferredBlock<OrnamentPole> emerald_pole = HELPER.pole(OrnamentBuilders.EMERALD);
-    public static final DeferredBlock<OrnamentPole> lapis_pole = HELPER.pole(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentPole> obsidian_pole = HELPER.pole(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentPole> coal_pole = HELPER.pole(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentPole> redstone_pole = HELPER.pole(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentPole> missingno_pole = HELPER.pole(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentPole> clay_pole = HELPER.pole(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentPole> dirt_pole = HELPER.pole(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentPole> grass_pole = HELPER.pole(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentPole> hay_pole = HELPER.pole(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentPole> path_pole = HELPER.pole(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentPole> brick_pole = HELPER.pole(OrnamentBuilders.BRICK);
-    public static final DeferredBlock<OrnamentPole> quartz_pole = HELPER.pole(OrnamentBuilders.QUARTZ);
-    public static final DeferredBlock<OrnamentPole> bone_pole = HELPER.pole(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentPole> nether_brick_pole = HELPER.pole(OrnamentBuilders.NETHER_BRICK);
-    public static final DeferredBlock<OrnamentPole> red_nether_brick_pole = HELPER.pole(OrnamentBuilders.RED_NETHER_BRICK);
-    public static final DeferredBlock<OrnamentPole> snow_pole = HELPER.pole(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentPole> ice_pole = HELPER.pole(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentPole> packed_ice_pole = HELPER.pole(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentPole> blue_ice_pole = HELPER.pole(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentPole> netherite_pole = HELPER.pole(OrnamentBuilders.NETHERITE);
-    public static final DeferredBlock<OrnamentPole> amethyst_pole = HELPER.pole(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentPole> copper_pole = HELPER.pole(OrnamentBuilders.COPPER);
-    public static final DeferredBlock<OrnamentPole> exposed_copper_pole = HELPER.pole(OrnamentBuilders.EXPOSED_COPPER);
-    public static final DeferredBlock<OrnamentPole> weathered_copper_pole = HELPER.pole(OrnamentBuilders.WEATHERED_COPPER);
-    public static final DeferredBlock<OrnamentPole> oxidized_copper_pole = HELPER.pole(OrnamentBuilders.OXIDIZED_COPPER);
-    public static final DeferredBlock<OrnamentPole> magma_pole = HELPER.pole(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentPole> calcite_pole = HELPER.pole(OrnamentBuilders.CALCITE);
-    public static final DeferredBlock<OrnamentPole> cut_copper_pole = HELPER.pole(OrnamentBuilders.CUT_COPPER);
-    public static final DeferredBlock<OrnamentPole> exposed_cut_copper_pole = HELPER.pole(OrnamentBuilders.EXPOSED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentPole> weathered_cut_copper_pole = HELPER.pole(OrnamentBuilders.WEATHERED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentPole> oxidized_cut_copper_pole = HELPER.pole(OrnamentBuilders.OXIDIZED_CUT_COPPER);
-
-    public static final DeferredBlock<OrnamentBeam> iron_beam = HELPER.beam(OrnamentBuilders.IRON);
-    public static final DeferredBlock<OrnamentBeam> gold_beam = HELPER.beam(OrnamentBuilders.GOLD);
-    public static final DeferredBlock<OrnamentBeam> diamond_beam = HELPER.beam(OrnamentBuilders.DIAMOND);
-    public static final DeferredBlock<OrnamentBeam> emerald_beam = HELPER.beam(OrnamentBuilders.EMERALD);
-    public static final DeferredBlock<OrnamentBeam> lapis_beam = HELPER.beam(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentBeam> obsidian_beam = HELPER.beam(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentBeam> coal_beam = HELPER.beam(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentBeam> redstone_beam = HELPER.beam(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentBeam> missingno_beam = HELPER.beam(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentBeam> clay_beam = HELPER.beam(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentBeam> dirt_beam = HELPER.beam(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentBeam> grass_beam = HELPER.beam(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentBeam> hay_beam = HELPER.beam(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentBeam> path_beam = HELPER.beam(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentBeam> brick_beam = HELPER.beam(OrnamentBuilders.BRICK);
-    public static final DeferredBlock<OrnamentBeam> quartz_beam = HELPER.beam(OrnamentBuilders.QUARTZ);
-    public static final DeferredBlock<OrnamentBeam> bone_beam = HELPER.beam(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentBeam> nether_brick_beam = HELPER.beam(OrnamentBuilders.NETHER_BRICK);
-    public static final DeferredBlock<OrnamentBeam> red_nether_brick_beam = HELPER.beam(OrnamentBuilders.RED_NETHER_BRICK);
-    public static final DeferredBlock<OrnamentBeam> snow_beam = HELPER.beam(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentBeam> ice_beam = HELPER.beam(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentBeam> packed_ice_beam = HELPER.beam(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentBeam> blue_ice_beam = HELPER.beam(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentBeam> netherite_beam = HELPER.beam(OrnamentBuilders.NETHERITE);
-    public static final DeferredBlock<OrnamentBeam> amethyst_beam = HELPER.beam(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentBeam> copper_beam = HELPER.beam(OrnamentBuilders.COPPER);
-    public static final DeferredBlock<OrnamentBeam> exposed_copper_beam = HELPER.beam(OrnamentBuilders.EXPOSED_COPPER);
-    public static final DeferredBlock<OrnamentBeam> weathered_copper_beam = HELPER.beam(OrnamentBuilders.WEATHERED_COPPER);
-    public static final DeferredBlock<OrnamentBeam> oxidized_copper_beam = HELPER.beam(OrnamentBuilders.OXIDIZED_COPPER);
-    public static final DeferredBlock<OrnamentBeam> magma_beam = HELPER.beam(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentBeam> calcite_beam = HELPER.beam(OrnamentBuilders.CALCITE);
-    public static final DeferredBlock<OrnamentBeam> cut_copper_beam = HELPER.beam(OrnamentBuilders.CUT_COPPER);
-    public static final DeferredBlock<OrnamentBeam> exposed_cut_copper_beam = HELPER.beam(OrnamentBuilders.EXPOSED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentBeam> weathered_cut_copper_beam = HELPER.beam(OrnamentBuilders.WEATHERED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentBeam> oxidized_cut_copper_beam = HELPER.beam(OrnamentBuilders.OXIDIZED_CUT_COPPER);
-
-    public static final DeferredBlock<OrnamentWall> iron_wall = HELPER.wall(OrnamentBuilders.IRON);
-    public static final DeferredBlock<OrnamentWall> gold_wall = HELPER.wall(OrnamentBuilders.GOLD);
-    public static final DeferredBlock<OrnamentWall> diamond_wall = HELPER.wall(OrnamentBuilders.DIAMOND);
-    public static final DeferredBlock<OrnamentWall> emerald_wall = HELPER.wall(OrnamentBuilders.EMERALD);
-    public static final DeferredBlock<OrnamentWall> lapis_wall = HELPER.wall(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentWall> obsidian_wall = HELPER.wall(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentWall> coal_wall = HELPER.wall(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentWall> redstone_wall = HELPER.wall(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentWall> missingno_wall = HELPER.wall(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentWall> clay_wall = HELPER.wall(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentWall> dirt_wall = HELPER.wall(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentWall> grass_wall = HELPER.wall(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentWall> hay_wall = HELPER.wall(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentWall> path_wall = HELPER.wall(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentWall> quartz_wall = HELPER.wall(OrnamentBuilders.QUARTZ);
-    public static final DeferredBlock<OrnamentWall> bone_wall = HELPER.wall(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentWall> snow_wall = HELPER.wall(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentWall> ice_wall = HELPER.wall(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentWall> packed_ice_wall = HELPER.wall(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentWall> blue_ice_wall = HELPER.wall(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentWall> netherite_wall = HELPER.wall(OrnamentBuilders.NETHERITE);
-    public static final DeferredBlock<OrnamentWall> amethyst_wall = HELPER.wall(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentWall> copper_wall = HELPER.wall(OrnamentBuilders.COPPER);
-    public static final DeferredBlock<OrnamentWall> exposed_copper_wall = HELPER.wall(OrnamentBuilders.EXPOSED_COPPER);
-    public static final DeferredBlock<OrnamentWall> weathered_copper_wall = HELPER.wall(OrnamentBuilders.WEATHERED_COPPER);
-    public static final DeferredBlock<OrnamentWall> oxidized_copper_wall = HELPER.wall(OrnamentBuilders.OXIDIZED_COPPER);
-    public static final DeferredBlock<OrnamentWall> magma_wall = HELPER.wall(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentWall> calcite_wall = HELPER.wall(OrnamentBuilders.CALCITE);
-    public static final DeferredBlock<OrnamentWall> cut_copper_wall = HELPER.wall(OrnamentBuilders.CUT_COPPER);
-    public static final DeferredBlock<OrnamentWall> exposed_cut_copper_wall = HELPER.wall(OrnamentBuilders.EXPOSED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentWall> weathered_cut_copper_wall = HELPER.wall(OrnamentBuilders.WEATHERED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentWall> oxidized_cut_copper_wall = HELPER.wall(OrnamentBuilders.OXIDIZED_CUT_COPPER);
-
-    public static final DeferredBlock<OrnamentSaddleDoor> iron_saddle_door = HELPER.saddledoor(OrnamentBuilders.IRON);
-    public static final DeferredBlock<OrnamentSaddleDoor> gold_saddle_door = HELPER.saddledoor(OrnamentBuilders.GOLD);
-    public static final DeferredBlock<OrnamentSaddleDoor> diamond_saddle_door = HELPER.saddledoor(OrnamentBuilders.DIAMOND);
-    public static final DeferredBlock<OrnamentSaddleDoor> emerald_saddle_door = HELPER.saddledoor(OrnamentBuilders.EMERALD);
-    public static final DeferredBlock<OrnamentSaddleDoor> lapis_saddle_door = HELPER.saddledoor(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentSaddleDoor> obsidian_saddle_door = HELPER.saddledoor(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentSaddleDoor> coal_saddle_door = HELPER.saddledoor(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentSaddleDoor> redstone_saddle_door = HELPER.saddledoor(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentSaddleDoor> missingno_saddle_door = HELPER.saddledoor(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentSaddleDoor> clay_saddle_door = HELPER.saddledoor(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentSaddleDoor> dirt_saddle_door = HELPER.saddledoor(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentSaddleDoor> grass_saddle_door = HELPER.saddledoor(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentSaddleDoor> hay_saddle_door = HELPER.saddledoor(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentSaddleDoor> path_saddle_door = HELPER.saddledoor(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentSaddleDoor> brick_saddle_door = HELPER.saddledoor(OrnamentBuilders.BRICK);
-    public static final DeferredBlock<OrnamentSaddleDoor> quartz_saddle_door = HELPER.saddledoor(OrnamentBuilders.QUARTZ);
-    public static final DeferredBlock<OrnamentSaddleDoor> bone_saddle_door = HELPER.saddledoor(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentSaddleDoor> nether_brick_saddle_door = HELPER.saddledoor(OrnamentBuilders.NETHER_BRICK);
-    public static final DeferredBlock<OrnamentSaddleDoor> red_nether_brick_saddle_door = HELPER.saddledoor(OrnamentBuilders.RED_NETHER_BRICK);
-    public static final DeferredBlock<OrnamentSaddleDoor> snow_saddle_door = HELPER.saddledoor(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentSaddleDoor> ice_saddle_door = HELPER.saddledoor(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentSaddleDoor> packed_ice_saddle_door = HELPER.saddledoor(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentSaddleDoor> blue_ice_saddle_door = HELPER.saddledoor(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentSaddleDoor> netherite_saddle_door = HELPER.saddledoor(OrnamentBuilders.NETHERITE);
-    public static final DeferredBlock<OrnamentSaddleDoor> amethyst_saddle_door = HELPER.saddledoor(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentSaddleDoor> copper_saddle_door = HELPER.saddledoor(OrnamentBuilders.COPPER);
-    public static final DeferredBlock<OrnamentSaddleDoor> exposed_copper_saddle_door = HELPER.saddledoor(OrnamentBuilders.EXPOSED_COPPER);
-    public static final DeferredBlock<OrnamentSaddleDoor> weathered_copper_saddle_door = HELPER.saddledoor(OrnamentBuilders.WEATHERED_COPPER);
-    public static final DeferredBlock<OrnamentSaddleDoor> oxidized_copper_saddle_door = HELPER.saddledoor(OrnamentBuilders.OXIDIZED_COPPER);
-    public static final DeferredBlock<OrnamentSaddleDoor> magma_saddle_door = HELPER.saddledoor(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentSaddleDoor> calcite_saddle_door = HELPER.saddledoor(OrnamentBuilders.CALCITE);
-    public static final DeferredBlock<OrnamentSaddleDoor> cut_copper_saddle_door = HELPER.saddledoor(OrnamentBuilders.CUT_COPPER);
-    public static final DeferredBlock<OrnamentSaddleDoor> exposed_cut_copper_saddle_door = HELPER.saddledoor(OrnamentBuilders.EXPOSED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentSaddleDoor> weathered_cut_copper_saddle_door = HELPER.saddledoor(OrnamentBuilders.WEATHERED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentSaddleDoor> oxidized_cut_copper_saddle_door = HELPER.saddledoor(OrnamentBuilders.OXIDIZED_CUT_COPPER);
-
-    public static final DeferredBlock<OrnamentSupport> iron_support = HELPER.support(OrnamentBuilders.IRON);
-    public static final DeferredBlock<OrnamentSupport> gold_support = HELPER.support(OrnamentBuilders.GOLD);
-    public static final DeferredBlock<OrnamentSupport> diamond_support = HELPER.support(OrnamentBuilders.DIAMOND);
-    public static final DeferredBlock<OrnamentSupport> emerald_support = HELPER.support(OrnamentBuilders.EMERALD);
-    public static final DeferredBlock<OrnamentSupport> lapis_support = HELPER.support(OrnamentBuilders.LAPIS);
-    public static final DeferredBlock<OrnamentSupport> obsidian_support = HELPER.support(OrnamentBuilders.OBSIDIAN);
-    public static final DeferredBlock<OrnamentSupport> coal_support = HELPER.support(OrnamentBuilders.COAL);
-    public static final DeferredBlock<OrnamentSupport> redstone_support = HELPER.support(OrnamentBuilders.REDSTONE);
-    public static final DeferredBlock<OrnamentSupport> missingno_support = HELPER.support(OrnamentBuilders.MISSINGNO);
-    public static final DeferredBlock<OrnamentSupport> clay_support = HELPER.support(OrnamentBuilders.CLAY);
-    public static final DeferredBlock<OrnamentSupport> dirt_support = HELPER.support(OrnamentBuilders.DIRT);
-    public static final DeferredBlock<OrnamentSupport> grass_support = HELPER.support(OrnamentBuilders.GRASS);
-    public static final DeferredBlock<OrnamentSupport> hay_support = HELPER.support(OrnamentBuilders.HAY);
-    public static final DeferredBlock<OrnamentSupport> path_support = HELPER.support(OrnamentBuilders.PATH);
-    public static final DeferredBlock<OrnamentSupport> brick_support = HELPER.support(OrnamentBuilders.BRICK);
-    public static final DeferredBlock<OrnamentSupport> quartz_support = HELPER.support(OrnamentBuilders.QUARTZ);
-    public static final DeferredBlock<OrnamentSupport> bone_support = HELPER.support(OrnamentBuilders.BONE);
-    public static final DeferredBlock<OrnamentSupport> nether_brick_support = HELPER.support(OrnamentBuilders.NETHER_BRICK);
-    public static final DeferredBlock<OrnamentSupport> red_nether_brick_support = HELPER.support(OrnamentBuilders.RED_NETHER_BRICK);
-    public static final DeferredBlock<OrnamentSupport> snow_support = HELPER.support(OrnamentBuilders.SNOW);
-    public static final DeferredBlock<OrnamentSupport> ice_support = HELPER.support(OrnamentBuilders.ICE);
-    public static final DeferredBlock<OrnamentSupport> packed_ice_support = HELPER.support(OrnamentBuilders.PACKED_ICE);
-    public static final DeferredBlock<OrnamentSupport> blue_ice_support = HELPER.support(OrnamentBuilders.BLUE_ICE);
-    public static final DeferredBlock<OrnamentSupport> netherite_support = HELPER.support(OrnamentBuilders.NETHERITE);
-    public static final DeferredBlock<OrnamentSupport> copper_support = HELPER.support(OrnamentBuilders.COPPER);
-    public static final DeferredBlock<OrnamentSupport> exposed_copper_support = HELPER.support(OrnamentBuilders.EXPOSED_COPPER);
-    public static final DeferredBlock<OrnamentSupport> weathered_copper_support = HELPER.support(OrnamentBuilders.WEATHERED_COPPER);
-    public static final DeferredBlock<OrnamentSupport> oxidized_copper_support = HELPER.support(OrnamentBuilders.OXIDIZED_COPPER);
-    public static final DeferredBlock<OrnamentSupport> amethyst_support = HELPER.support(OrnamentBuilders.AMETHYST);
-    public static final DeferredBlock<OrnamentSupport> magma_support = HELPER.support(OrnamentBuilders.MAGMA);
-    public static final DeferredBlock<OrnamentSupport> calcite_support = HELPER.support(OrnamentBuilders.CALCITE);
-    public static final DeferredBlock<OrnamentSupport> cut_copper_support = HELPER.support(OrnamentBuilders.CUT_COPPER);
-    public static final DeferredBlock<OrnamentSupport> exposed_cut_copper_support = HELPER.support(OrnamentBuilders.EXPOSED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentSupport> weathered_cut_copper_support = HELPER.support(OrnamentBuilders.WEATHERED_CUT_COPPER);
-    public static final DeferredBlock<OrnamentSupport> oxidized_cut_copper_support = HELPER.support(OrnamentBuilders.OXIDIZED_CUT_COPPER);
+    public static final OrnamentFamily IRON_FAMILY = HELPER.registerFamily(OrnamentBuilders.IRON)
+            .stairsBlockTags(HELPER.array(OrnamentalBlockTags.BEACON_BASES))
+            .getFamily();
+    public static final OrnamentFamily GOLD_FAMILY = HELPER.registerFamily(OrnamentBuilders.GOLD)
+            .stairsBlockTags(HELPER.array(OrnamentalBlockTags.BEACON_BASES))
+            .getFamily();
+    public static final OrnamentFamily DIAMOND_FAMILY = HELPER.registerFamily(OrnamentBuilders.DIAMOND)
+            .stairsBlockTags(HELPER.array(OrnamentalBlockTags.BEACON_BASES))
+            .getFamily();
+    public static final OrnamentFamily EMERALD_FAMILY = HELPER.registerFamily(OrnamentBuilders.EMERALD)
+            .stairsBlockTags(HELPER.array(OrnamentalBlockTags.BEACON_BASES))
+            .getFamily();
+    public static final OrnamentFamily LAPIS_FAMILY = HELPER.registerFamily(OrnamentBuilders.LAPIS)
+            .getFamily();
+    public static final OrnamentFamily OBSIDIAN_FAMILY = HELPER.registerFamily(OrnamentBuilders.OBSIDIAN)
+            .getFamily();
+    public static final OrnamentFamily COAL_FAMILY = HELPER.registerFamily(OrnamentBuilders.COAL)
+            .getFamily();
+    public static final OrnamentFamily REDSTONE_FAMILY = HELPER.registerFamily(OrnamentBuilders.REDSTONE)
+            .getFamily();
+    public static final OrnamentFamily MISSINGNO_FAMILY = HELPER.registerFamily(OrnamentBuilders.MISSINGNO)
+            .getFamily();
+    public static final OrnamentFamily CLAY_FAMILY = HELPER.registerFamily(OrnamentBuilders.CLAY)
+            .getFamily();
+    public static final OrnamentFamily DIRT_FAMILY = HELPER.registerFamily(OrnamentBuilders.DIRT)
+            .getFamily();
+    public static final OrnamentFamily GRASS_FAMILY = HELPER.registerFamily(OrnamentBuilders.GRASS)
+            .getFamily();
+    public static final OrnamentFamily HAY_FAMILY = HELPER.registerFamily(OrnamentBuilders.HAY)
+            .getFamily();
+    public static final OrnamentFamily PATH_FAMILY = HELPER.registerFamily(OrnamentBuilders.PATH)
+            .getFamily();
+    public static final OrnamentFamily BRICK_FAMILY = HELPER.registerFamily(OrnamentBuilders.BRICK)
+            .getFamily();
+    public static final OrnamentFamily QUARTZ_FAMILY = HELPER.registerFamily(OrnamentBuilders.QUARTZ)
+            .getFamily();
+    public static final OrnamentFamily BONE_FAMILY = HELPER.registerFamily(OrnamentBuilders.BONE)
+            .getFamily();
+    public static final OrnamentFamily NETHER_BRICK_FAMILY = HELPER.registerFamily(OrnamentBuilders.NETHER_BRICK)
+            .getFamily();
+    public static final OrnamentFamily RED_NETHER_BRICK_FAMILY = HELPER.registerFamily(OrnamentBuilders.RED_NETHER_BRICK)
+            .fenceTags(HELPER.array(OrnamentalBlockTags.NETHER_BRICK_FENCE), HELPER.array(OrnamentalItemTags.NETHER_BRICK_FENCES))
+            .getFamily();
+    public static final OrnamentFamily SNOW_FAMILY = HELPER.registerFamily(OrnamentBuilders.SNOW)
+            .getFamily();
+    public static final OrnamentFamily ICE_FAMILY = HELPER.registerFamily(OrnamentBuilders.ICE)
+            .getFamily();
+    public static final OrnamentFamily PACKED_ICE_FAMILY = HELPER.registerFamily(OrnamentBuilders.PACKED_ICE)
+            .getFamily();
+    public static final OrnamentFamily BLUE_ICE_FAMILY = HELPER.registerFamily(OrnamentBuilders.BLUE_ICE)
+            .getFamily();
+    public static final OrnamentFamily NETHERITE_FAMILY = HELPER.registerFamily(OrnamentBuilders.NETHERITE)
+            .stairsBlockTags(HELPER.array(OrnamentalBlockTags.BEACON_BASES))
+            .getFamily();
+    public static final OrnamentFamily COPPER_FAMILY = HELPER.registerFamily(OrnamentBuilders.COPPER)
+            .getFamily();
+    public static final OrnamentFamily EXPOSED_COPPER_FAMILY = HELPER.registerFamily(OrnamentBuilders.EXPOSED_COPPER)
+            .getFamily();
+    public static final OrnamentFamily WEATHERED_COPPER_FAMILY = HELPER.registerFamily(OrnamentBuilders.WEATHERED_COPPER)
+            .getFamily();
+    public static final OrnamentFamily OXIDIZED_COPPER_FAMILY = HELPER.registerFamily(OrnamentBuilders.OXIDIZED_COPPER)
+            .getFamily();
+    public static final OrnamentFamily AMETHYST_FAMILY = HELPER.registerFamily(OrnamentBuilders.AMETHYST)
+            .getFamily();
+    public static final OrnamentFamily MAGMA_FAMILY = HELPER.registerFamily(OrnamentBuilders.MAGMA)
+            .getFamily();
+    public static final OrnamentFamily CALCITE_FAMILY = HELPER.registerFamily(OrnamentBuilders.CALCITE)
+            .getFamily();
+    public static final OrnamentFamily CUT_COPPER_FAMILY = HELPER.registerFamily(OrnamentBuilders.CUT_COPPER)
+            .getFamily();
+    public static final OrnamentFamily EXPOSED_CUT_COPPER_FAMILY = HELPER.registerFamily(OrnamentBuilders.EXPOSED_CUT_COPPER)
+            .getFamily();
+    public static final OrnamentFamily WEATHERED_CUT_COPPER_FAMILY = HELPER.registerFamily(OrnamentBuilders.WEATHERED_CUT_COPPER)
+            .getFamily();
+    public static final OrnamentFamily OXIDIZED_CUT_COPPER_FAMILY = HELPER.registerFamily(OrnamentBuilders.OXIDIZED_CUT_COPPER)
+            .getFamily();
 }

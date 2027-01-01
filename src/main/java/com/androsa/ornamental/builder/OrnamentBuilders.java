@@ -6,7 +6,6 @@ import com.androsa.ornamental.registry.ModBlocks;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.HoeItem;
@@ -21,10 +20,12 @@ import net.neoforged.neoforge.common.enums.BubbleColumnDirection;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class OrnamentBuilders {
 
     public static final OrnamentBuilder IRON = new OrnamentBuilder("iron")
+            .validWithDefaults(Set.of(Ornament.STAIR, Ornament.SLAB, Ornament.FENCE, Ornament.FENCE_GATE, Ornament.WALL))
             .mapColor(MapColor.METAL)
             .hardnessAndResistance(5.0F, 10.0F)
             .requiresTool()
@@ -35,6 +36,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
 
     public static final OrnamentBuilder GOLD = new OrnamentBuilder("gold")
+            .validAll()
             .mapColor(MapColor.GOLD)
             .hardnessAndResistance(5.0F, 10.0F)
             .requiresTool()
@@ -46,6 +48,7 @@ public class OrnamentBuilders {
                     new ArrayList<>(List.of(OrnamentalItemTags.PIGLIN_LOVED)));
 
     public static final OrnamentBuilder DIAMOND = new OrnamentBuilder("diamond")
+            .validAll()
             .mapColor(MapColor.DIAMOND)
             .hardnessAndResistance(5.0F, 10.0F)
             .requiresTool()
@@ -58,6 +61,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.IRON_REQUIRED)));
 
     public static final OrnamentBuilder EMERALD = new OrnamentBuilder("emerald")
+            .validAll()
             .mapColor(MapColor.EMERALD)
             .hardnessAndResistance(5.0F, 10.0F)
             .requiresTool()
@@ -71,6 +75,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.IRON_REQUIRED)));
 
     public static final OrnamentBuilder LAPIS = new OrnamentBuilder("lapis")
+            .validAll()
             .mapColor(MapColor.LAPIS)
             .hardnessAndResistance(5.0F, 10.0F)
             .requiresTool()
@@ -82,6 +87,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
 
     public static final OrnamentBuilder OBSIDIAN = new OrnamentBuilder("obsidian")
+            .validAll()
             .mapColor(MapColor.COLOR_BLACK)
             .hardnessAndResistance(50.0F, 2000.0F)
             .requiresTool()
@@ -94,6 +100,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.DRAGON_IMMUNE, OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.DIAMOND_REQUIRED)));
 
     public static final OrnamentBuilder COAL = new OrnamentBuilder("coal")
+            .validAll()
             .mapColor(MapColor.COLOR_BLACK)
             .hardnessAndResistance(5.0F, 10.0F)
             .requiresTool()
@@ -109,6 +116,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder REDSTONE = new OrnamentBuilder("redstone")
+            .validAll()
             .mapColor(MapColor.FIRE)
             .hardnessAndResistance(5.0F, 10.0F)
             .requiresTool()
@@ -125,6 +133,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder MISSINGNO = new OrnamentBuilder("missingno")
+            .validAll()
             .mapColor(MapColor.COLOR_MAGENTA)
             .hardnessAndResistance(5.0F, 10.0F)
             .requiresTool()
@@ -137,6 +146,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.IRON_REQUIRED)));
 
     public static final OrnamentBuilder CLAY = new OrnamentBuilder("clay")
+            .validAll()
             .mapColor(MapColor.CLAY)
             .hardnessAndResistance(0.6F)
             .canFallThrough()
@@ -149,6 +159,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.SHOVEL_TOOL)));
 
     public static final OrnamentBuilder DIRT = new OrnamentBuilder("dirt")
+            .validAll()
             .mapColor(MapColor.DIRT)
             .hardness(0.5F)
             .canFallThrough()
@@ -160,11 +171,12 @@ public class OrnamentBuilders {
             .setConversionPredicates(ImmutableList.of(
                     new BlockConverter(
                             (s, l, p, e, h, r) -> !e.getItemInHand(h).isEmpty() && e.getItemInHand(h).getItem() == Items.BONE_MEAL,
-                            () -> List.of(ModBlocks.grass_stairs, ModBlocks.grass_slab, ModBlocks.grass_fence, ModBlocks.grass_trapdoor, ModBlocks.grass_fence_gate, ModBlocks.grass_door, ModBlocks.grass_pole, ModBlocks.grass_beam, ModBlocks.grass_wall, ModBlocks.grass_saddle_door, ModBlocks.grass_support),
+                            () -> ModBlocks.GRASS_FAMILY,
                             SoundEvents.GRASS_BREAK)))
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.SHOVEL_TOOL)));
 
     public static final OrnamentBuilder GRASS = new OrnamentBuilder("grass")
+            .validAll()
             .mapColor(MapColor.GRASS)
             .hardness(0.6F)
             .canFallThrough()
@@ -176,15 +188,16 @@ public class OrnamentBuilders {
             .setConversionPredicates(ImmutableList.of(
                     new BlockConverter(
                             (s, l, p, e, h, r) -> !e.getItemInHand(h).isEmpty() && e.getItemInHand(h).getItem() instanceof HoeItem,
-                            () -> List.of(ModBlocks.dirt_stairs, ModBlocks.dirt_slab, ModBlocks.dirt_fence, ModBlocks.dirt_trapdoor, ModBlocks.dirt_fence_gate, ModBlocks.dirt_door, ModBlocks.dirt_pole, ModBlocks.dirt_beam, ModBlocks.dirt_wall, ModBlocks.dirt_saddle_door, ModBlocks.dirt_support),
+                            () -> ModBlocks.DIRT_FAMILY,
                             SoundEvents.GRAVEL_BREAK),
                     new BlockConverter(
                             (s, l, p, e, h, r) -> !e.getItemInHand(h).isEmpty() && e.getItemInHand(h).getItem() instanceof ShovelItem,
-                            () -> List.of(ModBlocks.path_stairs, ModBlocks.path_slab, ModBlocks.path_fence, ModBlocks.path_trapdoor, ModBlocks.path_fence_gate, ModBlocks.path_door, ModBlocks.path_pole, ModBlocks.path_beam, ModBlocks.path_wall, ModBlocks.path_saddle_door, ModBlocks.path_support),
+                            () -> ModBlocks.PATH_FAMILY,
                             SoundEvents.SHOVEL_FLATTEN)))
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.SHOVEL_TOOL)));
 
     public static final OrnamentBuilder HAY = new OrnamentBuilder("hay")
+            .validAll()
             .mapColor(MapColor.COLOR_YELLOW)
             .hardness(0.5F)
             .fall(0.2F)
@@ -197,6 +210,7 @@ public class OrnamentBuilders {
                     .build());
 
     public static final OrnamentBuilder PATH = new OrnamentBuilder("dirt_path")
+            .validAll()
             .mapColor(MapColor.DIRT)
             .hardness(0.6F)
             .canFallThrough()
@@ -208,12 +222,13 @@ public class OrnamentBuilders {
             .setConversionPredicates(ImmutableList.of(
                     new BlockConverter(
                             (s, l, p, e, h, r) -> !e.getItemInHand(h).isEmpty() && e.getItemInHand(h).getItem() instanceof HoeItem,
-                            () -> List.of(ModBlocks.grass_stairs, ModBlocks.grass_slab, ModBlocks.grass_fence, ModBlocks.grass_trapdoor, ModBlocks.grass_fence_gate, ModBlocks.grass_door, ModBlocks.grass_pole, ModBlocks.grass_beam, ModBlocks.grass_wall, ModBlocks.grass_saddle_door, ModBlocks.grass_support),
+                            () -> ModBlocks.GRASS_FAMILY,
                             SoundEvents.GRASS_BREAK)))
             .usePathShapes()
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.SHOVEL_TOOL)));
 
     public static final OrnamentBuilder BRICK = new OrnamentBuilder("brick")
+            .validWithDefaults(Set.of(Ornament.FENCE, Ornament.TRAPDOOR, Ornament.FENCE_GATE, Ornament.DOOR))
             .mapColor(MapColor.COLOR_RED)
             .hardnessAndResistance(2.0F, 6.0F)
             .requiresTool()
@@ -228,6 +243,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder QUARTZ = new OrnamentBuilder("quartz")
+            .validWithDefaults(Set.of(Ornament.FENCE, Ornament.TRAPDOOR, Ornament.FENCE_GATE, Ornament.DOOR, Ornament.WALL))
             .mapColor(MapColor.QUARTZ)
             .hardnessAndResistance(0.8F)
             .requiresTool()
@@ -244,6 +260,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder BONE = new OrnamentBuilder("bone")
+            .validAll()
             .mapColor(MapColor.SAND)
             .hardnessAndResistance(2.0F)
             .requiresTool()
@@ -257,6 +274,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder NETHER_BRICK = new OrnamentBuilder("nether_brick")
+            .validWithDefaults(Set.of(Ornament.TRAPDOOR, Ornament.FENCE_GATE, Ornament.DOOR))
             .mapColor(MapColor.NETHER)
             .hardnessAndResistance(2.0F, 6.0F)
             .requiresTool()
@@ -271,6 +289,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder RED_NETHER_BRICK = new OrnamentBuilder("red_nether_brick")
+            .validWithDefaults(Set.of(Ornament.FENCE, Ornament.TRAPDOOR, Ornament.FENCE_GATE, Ornament.DOOR))
             .mapColor(MapColor.NETHER)
             .hardnessAndResistance(2.0F, 6.0F)
             .requiresTool()
@@ -285,6 +304,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder SNOW = new OrnamentBuilder("snow")
+            .validAll()
             .mapColor(MapColor.SNOW)
             .hardnessAndResistance(0.1F)
             .requiresTool()
@@ -297,6 +317,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.SNOW, OrnamentalBlockTags.SHOVEL_TOOL)));
 
     public static final OrnamentBuilder ICE = new OrnamentBuilder("ice")
+            .validAll()
             .mapColor(MapColor.ICE)
             .hardnessAndResistance(0.5F)
             .slip(0.98F)
@@ -317,6 +338,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder PACKED_ICE = new OrnamentBuilder("packed_ice")
+            .validAll()
             .mapColor(MapColor.ICE)
             .hardnessAndResistance(0.5F)
             .slip(0.98F)
@@ -331,6 +353,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder BLUE_ICE = new OrnamentBuilder("blue_ice")
+            .validAll()
             .mapColor(MapColor.ICE)
             .hardnessAndResistance(2.8F)
             .slip(0.989F)
@@ -344,6 +367,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder NETHERITE = new OrnamentBuilder("netherite")
+            .validAll()
             .mapColor(MapColor.COLOR_BLACK)
             .hardnessAndResistance(50.0F, 1200.0F)
             .requiresTool()
@@ -357,6 +381,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.DIAMOND_REQUIRED)));
 
     public static final OrnamentBuilder COPPER = new OrnamentBuilder("copper")
+            .validWithDefaults(Set.of(Ornament.STAIR, Ornament.SLAB, Ornament.FENCE, Ornament.FENCE_GATE, Ornament.WALL))
             .mapColor(MapColor.COLOR_ORANGE)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
@@ -366,6 +391,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
 
     public static final OrnamentBuilder EXPOSED_COPPER = new OrnamentBuilder("exposed_copper")
+            .validWithDefaults(Set.of(Ornament.STAIR, Ornament.SLAB, Ornament.FENCE, Ornament.FENCE_GATE, Ornament.WALL))
             .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
@@ -383,6 +409,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
 
     public static final OrnamentBuilder WEATHERED_COPPER = new OrnamentBuilder("weathered_copper")
+            .validWithDefaults(Set.of(Ornament.STAIR, Ornament.SLAB, Ornament.FENCE, Ornament.FENCE_GATE, Ornament.WALL))
             .mapColor(MapColor.WARPED_STEM)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
@@ -400,6 +427,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
 
     public static final OrnamentBuilder OXIDIZED_COPPER = new OrnamentBuilder("oxidized_copper")
+            .validWithDefaults(Set.of(Ornament.STAIR, Ornament.SLAB, Ornament.FENCE, Ornament.FENCE_GATE, Ornament.WALL))
             .mapColor(MapColor.WARPED_NYLIUM)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
@@ -417,6 +445,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
 
     public static final OrnamentBuilder AMETHYST = new OrnamentBuilder("amethyst")
+            .validAll()
             .mapColor(MapColor.COLOR_PURPLE)
             .hardnessAndResistance(1.5F)
             .requiresTool()
@@ -431,6 +460,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.CRYSTAL_SOUNDS, OrnamentalBlockTags.VIBRATIONS, OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
 
     public static final OrnamentBuilder MAGMA = new OrnamentBuilder("magma")
+            .validAll()
             .mapColor(MapColor.NETHER)
             .hardnessAndResistance(0.5F)
             .lightLevel(3)
@@ -453,6 +483,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.INFINIBURN_OVERWORLD, OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder CALCITE = new OrnamentBuilder("calcite")
+            .validAll()
             .mapColor(MapColor.TERRACOTTA_WHITE)
             .hardnessAndResistance(0.75F)
             .requiresTool()
@@ -470,6 +501,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL)));
 
     public static final OrnamentBuilder CUT_COPPER = new OrnamentBuilder("cut_copper")
+            .validWithDefaults(Set.of(Ornament.FENCE, Ornament.TRAPDOOR, Ornament.FENCE_GATE, Ornament.DOOR, Ornament.WALL))
             .mapColor(MapColor.COLOR_ORANGE)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
@@ -488,6 +520,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
 
     public static final OrnamentBuilder EXPOSED_CUT_COPPER = new OrnamentBuilder("exposed_cut_copper")
+            .validWithDefaults(Set.of(Ornament.FENCE, Ornament.TRAPDOOR, Ornament.FENCE_GATE, Ornament.DOOR, Ornament.WALL))
             .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
@@ -506,6 +539,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
 
     public static final OrnamentBuilder WEATHERED_CUT_COPPER = new OrnamentBuilder("weathered_cut_copper")
+            .validWithDefaults(Set.of(Ornament.FENCE, Ornament.TRAPDOOR, Ornament.FENCE_GATE, Ornament.DOOR, Ornament.WALL))
             .mapColor(MapColor.WARPED_STEM)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()
@@ -524,6 +558,7 @@ public class OrnamentBuilders {
             .addBlockTags(new ArrayList<>(List.of(OrnamentalBlockTags.PICKAXE_TOOL, OrnamentalBlockTags.STONE_REQUIRED)));
 
     public static final OrnamentBuilder OXIDIZED_CUT_COPPER = new OrnamentBuilder("oxidized_cut_copper")
+            .validWithDefaults(Set.of(Ornament.FENCE, Ornament.TRAPDOOR, Ornament.FENCE_GATE, Ornament.DOOR, Ornament.WALL))
             .mapColor(MapColor.WARPED_NYLIUM)
             .hardnessAndResistance(3.0F, 6.0F)
             .requiresTool()

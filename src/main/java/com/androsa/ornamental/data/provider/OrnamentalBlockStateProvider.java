@@ -2,8 +2,10 @@ package com.androsa.ornamental.data.provider;
 
 import com.androsa.ornamental.OrnamentalMod;
 import com.androsa.ornamental.blocks.*;
+import com.androsa.ornamental.builder.Ornament;
+import com.androsa.ornamental.registry.helper.OrnamentFamily;
 import com.google.common.collect.ImmutableMap;
-import com.mojang.datafixers.util.Either;
+import com.google.common.collect.Maps;
 import com.mojang.math.Quadrant;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
@@ -12,13 +14,13 @@ import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.Map;
 import java.util.Optional;
@@ -91,6 +93,46 @@ public abstract class OrnamentalBlockStateProvider {
 
     public abstract void runBlockGen();
 
+    /**
+     * Uses a BlockStateManager to generate a variety of block models. These models are templates and cover a majority of blocks.
+     * @param manager The BlockStateManager with all the properties set for model datagen.
+     */
+    public void generateBlockStates(BlockStateManager manager) {
+        if (manager.blockStates.containsKey(Ornament.STAIR)) {
+            this.stairs(manager.blockStates.get(Ornament.STAIR), ModelTemplates.STAIRS_INNER, ModelTemplates.STAIRS_STRAIGHT, ModelTemplates.STAIRS_OUTER, manager.sideTexture, manager.bottomTexture, manager.topTexture);
+        }
+        if (manager.blockStates.containsKey(Ornament.SLAB)) {
+            this.slab(manager.blockStates.get(Ornament.SLAB), ModelTemplates.SLAB_BOTTOM, ModelTemplates.SLAB_TOP, manager.fullBlockModel, manager.sideTexture, manager.bottomTexture, manager.topTexture);
+        }
+        if (manager.blockStates.containsKey(Ornament.FENCE)) {
+            this.fence(manager.blockStates.get(Ornament.FENCE), FENCE_POST, ModelTemplates.CUSTOM_FENCE_SIDE_NORTH, ModelTemplates.CUSTOM_FENCE_SIDE_EAST, ModelTemplates.CUSTOM_FENCE_SIDE_SOUTH, ModelTemplates.CUSTOM_FENCE_SIDE_WEST, FENCE_INVENTORY, manager.sideTexture, manager.topTexture, manager.bottomTexture);
+        }
+        if (manager.blockStates.containsKey(Ornament.TRAPDOOR)) {
+            this.trapdoor(manager.blockStates.get(Ornament.TRAPDOOR), manager.trapdoorTexture, manager.orientable);
+        }
+        if (manager.blockStates.containsKey(Ornament.FENCE_GATE)) {
+            this.fenceGate(manager.blockStates.get(Ornament.FENCE_GATE), FENCE_GATE_CLOSED, FENCE_GATE_OPEN, FENCE_GATE_WALL_CLOSED, FENCE_GATE_WALL_OPEN, manager.sideTexture, manager.topTexture, manager.bottomTexture);
+        }
+        if (manager.blockStates.containsKey(Ornament.DOOR)) {
+            this.door(manager.blockStates.get(Ornament.DOOR), DOOR_BOTTOM_LEFT, DOOR_BOTTOM_LEFT_OPEN, DOOR_BOTTOM_RIGHT, DOOR_BOTTOM_RIGHT_OPEN, DOOR_TOP_LEFT, DOOR_TOP_LEFT_OPEN, DOOR_TOP_RIGHT, DOOR_TOP_RIGHT_OPEN, manager.doorSideBottomTexture, manager.doorBottomTexture, manager.doorSideTopTexture, manager.doorTopTexture);
+        }
+        if (manager.blockStates.containsKey(Ornament.POLE)) {
+            this.pole(manager.blockStates.get(Ornament.POLE), POLE_WHOLE, POLE_HORIZONTAL, POLE_VERTICAL, POLE_CORNER, manager.fullBlockModel, manager.topTexture, manager.bottomTexture, manager.sideTexture);
+        }
+        if (manager.blockStates.containsKey(Ornament.BEAM)) {
+            this.beam(manager.blockStates.get(Ornament.BEAM), BEAM_WHOLE, BEAM_HORIZONTAL, BEAM_VERTICAL, BEAM_CORNER, manager.fullBlockModel, manager.topTexture, manager.bottomTexture, manager.sideTexture);
+        }
+        if (manager.blockStates.containsKey(Ornament.WALL)) {
+            this.wall(manager.blockStates.get(Ornament.WALL), WALL_POST, WALL_SIDE, WALL_SIDE_TALL, manager.sideTexture, manager.topTexture, manager.bottomTexture);
+        }
+        if (manager.blockStates.containsKey(Ornament.SADDLE_DOOR)) {
+            this.saddleDoor(manager.blockStates.get(Ornament.SADDLE_DOOR), SADDLE_DOOR_LEFT, SADDLE_DOOR_LEFT_OPEN, SADDLE_DOOR_RIGHT, SADDLE_DOOR_RIGHT_OPEN, manager.saddledoorSideTexture, manager.saddledoorBottomTexture, manager.saddledoorTopTexture);
+        }
+        if (manager.blockStates.containsKey(Ornament.SUPPORT)) {
+            this.support(manager.blockStates.get(Ornament.SUPPORT), SUPPORT_BASE, SUPPORT_BASE_TOP, SUPPORT_Y, SUPPORT_Y_TOP, SUPPORT_X, SUPPORT_X_TOP, SUPPORT_Z, SUPPORT_Z_TOP, manager.sideTexture, manager.topTexture, manager.bottomTexture);
+        }
+    }
+
     protected Identifier locMod(String name) {
         return Identifier.fromNamespaceAndPath(modID, "block/" + name);
     }
@@ -107,23 +149,7 @@ public abstract class OrnamentalBlockStateProvider {
     }
 
     /* Stairs */
-    public void stairsBasic(Supplier<? extends OrnamentStair> block, String name) {
-        stairsBasic(block, name, ModelTemplates.STAIRS_INNER, ModelTemplates.STAIRS_STRAIGHT, ModelTemplates.STAIRS_OUTER);
-    }
-
-    public void stairsBasic(Supplier<? extends OrnamentStair> block, String name, ModelTemplate inner, ModelTemplate straight, ModelTemplate outer) {
-        stairsBasic(block, locParent(name), inner, straight, outer);
-    }
-
-    public void stairsBasic(Supplier<? extends OrnamentStair> block, Identifier name, ModelTemplate inner, ModelTemplate straight, ModelTemplate outer) {
-        stairs(block, inner, straight, outer, name, name, name);
-    }
-
-    public void stairsColumn(Supplier<? extends OrnamentStair> block, String side, String end) {
-        stairs(block, ModelTemplates.STAIRS_INNER, ModelTemplates.STAIRS_STRAIGHT, ModelTemplates.STAIRS_OUTER, locParent(side), locParent(end), locParent(end));
-    }
-
-    public void stairs(Supplier<? extends OrnamentStair> block, ModelTemplate innerModel, ModelTemplate straightModel, ModelTemplate outerModel, Identifier side, Identifier bottom, Identifier top) {
+    public void stairs(Supplier<? extends Block> block, ModelTemplate innerModel, ModelTemplate straightModel, ModelTemplate outerModel, Identifier side, Identifier bottom, Identifier top) {
         TextureMapping mapping = makeMapping(side, bottom, top);
         Identifier inner = innerModel.create(block.get(), mapping, blockModels.modelOutput);
         Identifier straight = straightModel.create(block.get(), mapping, blockModels.modelOutput);
@@ -137,55 +163,23 @@ public abstract class OrnamentalBlockStateProvider {
     }
 
     /* Slabs */
-    public void slabBasic(Supplier<? extends SlabBlock> block, Supplier<? extends Block> blockname) {
-        String name = BuiltInRegistries.BLOCK.getKey(blockname.get()).getPath();
-        slab(block, ModelTemplates.SLAB_BOTTOM, ModelTemplates.SLAB_TOP, Either.right(blockname), locParent(name), locParent(name), locParent(name));
-    }
-
-    public void slabModel(Supplier<? extends SlabBlock> block, Supplier<? extends Block> blockname, String name) {
-        slab(block, ModelTemplates.SLAB_BOTTOM, ModelTemplates.SLAB_TOP, Either.right(blockname), locParent(name), locParent(name), locParent(name));
-    }
-
-    public void slabModel(Supplier<? extends SlabBlock> block, String blockname, Identifier name) {
-        slab(block, ModelTemplates.SLAB_BOTTOM, ModelTemplates.SLAB_TOP, Either.left(locMod(blockname)), name, name, name);
-    }
-
-    public void slabColumn(Supplier<? extends SlabBlock> block, Supplier<? extends Block> blockname, String side, String end) {
-        slab(block, ModelTemplates.SLAB_BOTTOM, ModelTemplates.SLAB_TOP, Either.right(blockname), locParent(side), locParent(end), locParent(end));
-    }
-
-    public void slab(Supplier<? extends SlabBlock> block, ModelTemplate bottomModel, ModelTemplate topModel, Either<Identifier, Supplier<? extends Block>> doubleModel, Identifier side, Identifier bottom, Identifier top) {
+    public void slab(Supplier<? extends Block> block, ModelTemplate bottomModel, ModelTemplate topModel, Identifier doubleModel, Identifier side, Identifier bottom, Identifier top) {
         TextureMapping mapping = makeMapping(side, bottom, top);
-        Identifier bm, tm, dm;
+        Identifier bm, tm;
         bm = bottomModel.create(block.get(), mapping, blockModels.modelOutput);
         tm = topModel.create(block.get(), mapping, blockModels.modelOutput);
-        dm = doubleModel.map(
-                r -> r,
-                b -> ModelLocationUtils.getModelLocation(b.get()));
 
         BlockModelDefinitionGenerator slabgen = MultiVariantGenerator.dispatch(block.get())
                 .with(PropertyDispatch.initial(BlockStateProperties.SLAB_TYPE)
                         .select(SlabType.BOTTOM, BlockModelGenerators.plainVariant(bm))
                         .select(SlabType.TOP, BlockModelGenerators.plainVariant(tm))
-                        .select(SlabType.DOUBLE, BlockModelGenerators.plainVariant(dm)));
+                        .select(SlabType.DOUBLE, BlockModelGenerators.plainVariant(doubleModel)));
         blockModels.blockStateOutput.accept(slabgen);
         blockModels.registerSimpleItemModel(block.get(), bm);
     }
 
     /* Fences */
-    public void fenceBasic(Supplier<? extends FenceBlock> block, String name) {
-        fenceBasic(block, locParent(name));
-    }
-
-    public void fenceBasic(Supplier<? extends FenceBlock> block, Identifier name) {
-        fence(block, FENCE_POST, ModelTemplates.CUSTOM_FENCE_SIDE_NORTH, ModelTemplates.CUSTOM_FENCE_SIDE_EAST, ModelTemplates.CUSTOM_FENCE_SIDE_SOUTH, ModelTemplates.CUSTOM_FENCE_SIDE_WEST, FENCE_INVENTORY, name, name, name);
-    }
-
-    public void fenceColumn(Supplier<? extends FenceBlock> block, String side, String top) {
-        fence(block, FENCE_POST, ModelTemplates.CUSTOM_FENCE_SIDE_NORTH, ModelTemplates.CUSTOM_FENCE_SIDE_EAST, ModelTemplates.CUSTOM_FENCE_SIDE_SOUTH, ModelTemplates.CUSTOM_FENCE_SIDE_WEST, FENCE_INVENTORY, locParent(side), locParent(top), locParent(top));
-    }
-
-    public void fence(Supplier<? extends FenceBlock> block, ModelTemplate post, ModelTemplate north, ModelTemplate east, ModelTemplate south, ModelTemplate west, ModelTemplate inventory, Identifier side, Identifier top, Identifier bottom) {
+    public void fence(Supplier<? extends Block> block, ModelTemplate post, ModelTemplate north, ModelTemplate east, ModelTemplate south, ModelTemplate west, ModelTemplate inventory, Identifier side, Identifier top, Identifier bottom) {
         TextureMapping postMapping = makeMapping(side, bottom, top).put(TextureSlot.PARTICLE, new Material(side));
         TextureMapping railMapping = new TextureMapping().put(TextureSlot.TEXTURE, new Material(side));
         MultiVariant p = BlockModelGenerators.plainVariant(post.create(block.get(), postMapping, blockModels.modelOutput));
@@ -200,15 +194,7 @@ public abstract class OrnamentalBlockStateProvider {
     }
 
     /* Trapdoors */
-    public void trapdoorBasic(Supplier<? extends TrapDoorBlock> block, String name) {
-        trapdoor(block, locMod(name + "_trapdoor"), true);
-    }
-
-    public void trapdoorParent(Supplier<? extends TrapDoorBlock> block, String name) {
-        trapdoor(block, locParent(name), false);
-    }
-
-    public void trapdoor(Supplier<? extends TrapDoorBlock> block, Identifier texture, boolean orientable) {
+    public void trapdoor(Supplier<? extends Block> block, Identifier texture, boolean orientable) {
         TextureMapping mapping = new TextureMapping().put(TextureSlot.TEXTURE, new Material(texture));
         Identifier top, bottom, open;
         if (orientable) {
@@ -228,19 +214,7 @@ public abstract class OrnamentalBlockStateProvider {
     }
 
     /* Fence Gates */
-    public void fenceGateBasic(Supplier<? extends FenceGateBlock> block, String name) {
-        fenceGateBasic(block, locParent(name));
-    }
-
-    public void fenceGateBasic(Supplier<? extends FenceGateBlock> block, Identifier name) {
-        fenceGate(block, FENCE_GATE_CLOSED, FENCE_GATE_OPEN, FENCE_GATE_WALL_CLOSED, FENCE_GATE_WALL_OPEN, name, name, name);
-    }
-
-    public void fenceGateColumn(Supplier<? extends FenceGateBlock> block, String side, String top) {
-        fenceGate(block, FENCE_GATE_CLOSED, FENCE_GATE_OPEN, FENCE_GATE_WALL_CLOSED, FENCE_GATE_WALL_OPEN, locParent(side), locParent(top), locParent(top));
-    }
-
-    public void fenceGate(Supplier<? extends FenceGateBlock> block, ModelTemplate gate, ModelTemplate opengate, ModelTemplate wall, ModelTemplate openwall, Identifier side, Identifier top, Identifier bottom) {
+    public void fenceGate(Supplier<? extends Block> block, ModelTemplate gate, ModelTemplate opengate, ModelTemplate wall, ModelTemplate openwall, Identifier side, Identifier top, Identifier bottom) {
         TextureMapping mapping = makeMapping(side, bottom, top);
         Identifier g, go, w, wo;
 
@@ -259,23 +233,7 @@ public abstract class OrnamentalBlockStateProvider {
     }
 
     /* Doors */
-    public void doorBasic(Supplier<? extends DoorBlock> block, String name) {
-        doorBasic(block, locMod(name + "_door_bottom"), locMod(name + "_door_bottom"), locMod(name + "_door_top"), locMod(name + "_door_top"));
-    }
-
-    public void doorHidden(Supplier<? extends DoorBlock> block, String name) {
-        doorBasic(block, locParent(name), locParent(name), locParent(name), locParent(name));
-    }
-
-    public void doorBasic(Supplier<? extends DoorBlock> block, Identifier name) {
-        doorBasic(block, name, name, name, name);
-    }
-
-    public void doorBasic(Supplier<? extends DoorBlock> block, Identifier bottomside, Identifier bottom, Identifier topside, Identifier top) {
-        door(block, DOOR_BOTTOM_LEFT, DOOR_BOTTOM_LEFT_OPEN, DOOR_BOTTOM_RIGHT, DOOR_BOTTOM_RIGHT_OPEN, DOOR_TOP_LEFT, DOOR_TOP_LEFT_OPEN, DOOR_TOP_RIGHT, DOOR_TOP_RIGHT_OPEN, bottomside, bottom, topside, top);
-    }
-
-    public void door(Supplier<? extends DoorBlock> block, ModelTemplate bl, ModelTemplate blo, ModelTemplate br, ModelTemplate bro, ModelTemplate tl, ModelTemplate tlo, ModelTemplate tr, ModelTemplate tro, Identifier bottomside, Identifier bottom, Identifier topside, Identifier top) {
+    public void door(Supplier<? extends Block> block, ModelTemplate bl, ModelTemplate blo, ModelTemplate br, ModelTemplate bro, ModelTemplate tl, ModelTemplate tlo, ModelTemplate tr, ModelTemplate tro, Identifier bottomside, Identifier bottom, Identifier topside, Identifier top) {
         TextureMapping bottomTex = new TextureMapping()
                 .put(TextureSlot.SIDE, new Material(bottomside))
                 .put(TextureSlot.BOTTOM, new Material(bottom));
@@ -298,23 +256,7 @@ public abstract class OrnamentalBlockStateProvider {
     }
 
     /* Poles */
-    public void poleBasic(Supplier<? extends OrnamentPole> block, String fullblock, String name) {
-        poleBasic(block, Either.left(locMod(fullblock)), locMod(name));
-    }
-
-    public void poleBasic(Supplier<? extends OrnamentPole> block, Supplier<? extends Block> fullblock, String name) {
-        poleBasic(block, Either.right(fullblock), locParent(name));
-    }
-
-    public void poleBasic(Supplier<? extends OrnamentPole> block, Either<Identifier, Supplier<? extends Block>> fullblock, Identifier name) {
-        pole(block, POLE_WHOLE, POLE_HORIZONTAL, POLE_VERTICAL, POLE_CORNER, fullblock, name, name, name);
-    }
-
-    public void poleColumn(Supplier<? extends OrnamentPole> block, Either<Identifier, Supplier<? extends Block>> fullblock, String side, String top) {
-        pole(block, POLE_WHOLE, POLE_HORIZONTAL, POLE_VERTICAL, POLE_CORNER, fullblock, locParent(top), locParent(top), locParent(side));
-    }
-
-    public void pole(Supplier<? extends OrnamentPole> block, ModelTemplate w, ModelTemplate h, ModelTemplate v, ModelTemplate c, Either<Identifier, Supplier<? extends Block>> full, Identifier top, Identifier bottom, Identifier side) {
+    public void pole(Supplier<? extends Block> block, ModelTemplate w, ModelTemplate h, ModelTemplate v, ModelTemplate c, Identifier full, Identifier top, Identifier bottom, Identifier side) {
         TextureMapping mapping = makeMapping(side, bottom, top);
         MultiVariant whole, horizon, vertical, corner, fullblock;
         Identifier inventory;
@@ -323,9 +265,7 @@ public abstract class OrnamentalBlockStateProvider {
         horizon = BlockModelGenerators.plainVariant(h.create(block.get(), mapping, blockModels.modelOutput));
         vertical = BlockModelGenerators.plainVariant(v.create(block.get(), mapping, blockModels.modelOutput));
         corner = BlockModelGenerators.plainVariant(c.create(block.get(), mapping, blockModels.modelOutput));
-        fullblock = BlockModelGenerators.plainVariant(full.map(
-                r -> r,
-                b -> ModelLocationUtils.getModelLocation(b.get())));
+        fullblock = BlockModelGenerators.plainVariant(full);
         inventory = POLE_INVENTORY.create(block.get(), mapping, blockModels.modelOutput);
 
         this.blockModels.blockStateOutput.accept(poleBlock(block, whole, horizon, vertical, corner, fullblock));
@@ -333,23 +273,7 @@ public abstract class OrnamentalBlockStateProvider {
     }
 
     /* Beams */
-    public void beamBasic(Supplier<? extends OrnamentBeam> block, String fullblock, String name) {
-        beamBasic(block, Either.left(locMod(fullblock)), locMod(name));
-    }
-
-    public void beamBasic(Supplier<? extends OrnamentBeam> block, Supplier<? extends Block> fullblock, String name) {
-        beamBasic(block, Either.right(fullblock), locParent(name));
-    }
-
-    public void beamBasic(Supplier<? extends OrnamentBeam> block, Either<Identifier, Supplier<? extends Block>> fullblock, Identifier name) {
-        beam(block, BEAM_WHOLE, BEAM_HORIZONTAL, BEAM_VERTICAL, BEAM_CORNER, fullblock, name, name, name);
-    }
-
-    public void beamColumn(Supplier<? extends OrnamentBeam> block, Either<Identifier, Supplier<? extends Block>> fullblock, String top, String side) {
-        beam(block, BEAM_WHOLE, BEAM_HORIZONTAL, BEAM_VERTICAL, BEAM_CORNER, fullblock, locParent(top), locParent(top), locParent(side));
-    }
-
-    public void beam(Supplier<? extends OrnamentBeam> block, ModelTemplate w, ModelTemplate h, ModelTemplate v, ModelTemplate c, Either<Identifier, Supplier<? extends Block>> full, Identifier top, Identifier bottom, Identifier side) {
+    public void beam(Supplier<? extends Block> block, ModelTemplate w, ModelTemplate h, ModelTemplate v, ModelTemplate c, Identifier full, Identifier top, Identifier bottom, Identifier side) {
         TextureMapping mapping = makeMapping(side, bottom, top);
         MultiVariant whole, horizon, vertical, corner, fullblock;
         Identifier inventory;
@@ -358,9 +282,7 @@ public abstract class OrnamentalBlockStateProvider {
         horizon = BlockModelGenerators.plainVariant(h.create(block.get(), mapping, blockModels.modelOutput));
         vertical = BlockModelGenerators.plainVariant(v.create(block.get(), mapping, blockModels.modelOutput));
         corner = BlockModelGenerators.plainVariant(c.create(block.get(), mapping, blockModels.modelOutput));
-        fullblock = BlockModelGenerators.plainVariant(full.map(
-                r -> r,
-                b -> ModelLocationUtils.getModelLocation(b.get())));
+        fullblock = BlockModelGenerators.plainVariant(full);
         inventory = BEAM_INVENTORY.create(block.get(), mapping, blockModels.modelOutput);
 
         this.blockModels.blockStateOutput.accept(beamBlock(block, whole, horizon, vertical, corner, fullblock));
@@ -368,19 +290,7 @@ public abstract class OrnamentalBlockStateProvider {
     }
 
     /* Walls */
-    public void wallBasic(Supplier<? extends WallBlock> block, String name) {
-        wallBasic(block, locParent(name));
-    }
-
-    public void wallBasic(Supplier<? extends WallBlock> block, Identifier name) {
-        wall(block, WALL_POST, WALL_SIDE, WALL_SIDE_TALL, name, name, name);
-    }
-
-    public void wallColumn(Supplier<? extends WallBlock> block, String side, String end) {
-        wall(block, WALL_POST, WALL_SIDE, WALL_SIDE_TALL, locParent(side), locParent(end), locParent(end));
-    }
-
-    public void wall(Supplier<? extends WallBlock> block, ModelTemplate post, ModelTemplate sidewall, ModelTemplate sidetall, Identifier side, Identifier top, Identifier bottom) {
+    public void wall(Supplier<? extends Block> block, ModelTemplate post, ModelTemplate sidewall, ModelTemplate sidetall, Identifier side, Identifier top, Identifier bottom) {
         TextureMapping mapping = makeMapping(side, bottom, top);
         MultiVariant wallpost,  wallside, walltall;
         Identifier inventory;
@@ -395,23 +305,7 @@ public abstract class OrnamentalBlockStateProvider {
     }
 
     /* Saddle Doors */
-    public void saddleDoorBasic(Supplier<? extends OrnamentSaddleDoor> block, String name) {
-        saddleDoor(block, locMod(name + "_trapdoor"));
-    }
-
-    public void saddleDoorBasic(Supplier<? extends OrnamentSaddleDoor> block, Identifier name) {
-        saddleDoor(block, name);
-    }
-
-    public void saddleDoorHidden(Supplier<? extends OrnamentSaddleDoor> block, String name) {
-        saddleDoor(block, locParent(name));
-    }
-
-    public void saddleDoor(Supplier<? extends OrnamentSaddleDoor> block, Identifier name) {
-        saddleDoor(block, SADDLE_DOOR_LEFT, SADDLE_DOOR_LEFT_OPEN, SADDLE_DOOR_RIGHT, SADDLE_DOOR_RIGHT_OPEN, name, name, name);
-    }
-
-    public void saddleDoor(Supplier<? extends OrnamentSaddleDoor> block, ModelTemplate leftDoor, ModelTemplate leftDoorOpen, ModelTemplate rightDoor, ModelTemplate rightDoorOpen, Identifier side, Identifier bottom, Identifier top) {
+    public void saddleDoor(Supplier<? extends Block> block, ModelTemplate leftDoor, ModelTemplate leftDoorOpen, ModelTemplate rightDoor, ModelTemplate rightDoorOpen, Identifier side, Identifier bottom, Identifier top) {
         TextureMapping mapping = makeMapping(side, bottom, top);
         MultiVariant left = BlockModelGenerators.plainVariant(leftDoor.create(block.get(), mapping, blockModels.modelOutput));
         MultiVariant leftOpen = BlockModelGenerators.plainVariant(leftDoorOpen.create(block.get(), mapping, blockModels.modelOutput));
@@ -424,19 +318,7 @@ public abstract class OrnamentalBlockStateProvider {
     }
 
     /* Supports */
-    public void supportBasic(Supplier<? extends OrnamentSupport> block, String name) {
-        supportBasic(block, locParent(name));
-    }
-
-    public void supportBasic(Supplier<? extends OrnamentSupport> block, Identifier name) {
-        support(block, SUPPORT_BASE, SUPPORT_BASE_TOP, SUPPORT_Y, SUPPORT_Y_TOP, SUPPORT_X, SUPPORT_X_TOP, SUPPORT_Z, SUPPORT_Z_TOP, name, name, name);
-    }
-
-    public void supportColumn(Supplier<? extends OrnamentSupport> block, String side, String top) {
-        support(block, SUPPORT_BASE, SUPPORT_BASE_TOP, SUPPORT_Y, SUPPORT_Y_TOP, SUPPORT_X, SUPPORT_X_TOP, SUPPORT_Z, SUPPORT_Z_TOP, locParent(side), locParent(top), locParent(top));
-    }
-
-    public void support(Supplier<? extends OrnamentSupport> block, ModelTemplate baseModel, ModelTemplate baseTModel, ModelTemplate yModel, ModelTemplate yTModel, ModelTemplate xModel, ModelTemplate xTModel, ModelTemplate zModel, ModelTemplate zTModel, Identifier side, Identifier bottom, Identifier top) {
+    public void support(Supplier<? extends Block> block, ModelTemplate baseModel, ModelTemplate baseTModel, ModelTemplate yModel, ModelTemplate yTModel, ModelTemplate xModel, ModelTemplate xTModel, ModelTemplate zModel, ModelTemplate zTModel, Identifier side, Identifier bottom, Identifier top) {
         TextureMapping mapping = makeMapping(side, bottom, top);
         MultiVariant base, baseTop, vertical, verticalTop ,horizontalX, horizontalXTop, horizontalZ, horizontalZTop;
         Identifier inventory;
@@ -455,7 +337,7 @@ public abstract class OrnamentalBlockStateProvider {
         this.blockModels.registerSimpleItemModel(block.get(), inventory);
     }
 
-    public BlockModelDefinitionGenerator saddleDoorBlock(Supplier<? extends OrnamentSaddleDoor> block, MultiVariant left, MultiVariant leftOpen, MultiVariant right, MultiVariant rightOpen) {
+    public BlockModelDefinitionGenerator saddleDoorBlock(Supplier<? extends Block> block, MultiVariant left, MultiVariant leftOpen, MultiVariant right, MultiVariant rightOpen) {
         return MultiVariantGenerator.dispatch(block.get())
                 .with(PropertyDispatch.initial(
                                 OrnamentSaddleDoor.FACING,
@@ -511,7 +393,7 @@ public abstract class OrnamentalBlockStateProvider {
                                 rightOpen.with(VariantMutator.Y_ROT.withValue(Quadrant.R90))));
     }
 
-    public BlockModelDefinitionGenerator poleBlock(Supplier<? extends OrnamentPole> block, MultiVariant whole, MultiVariant horizon, MultiVariant vertical, MultiVariant corner, MultiVariant fullblock) {
+    public BlockModelDefinitionGenerator poleBlock(Supplier<? extends Block> block, MultiVariant whole, MultiVariant horizon, MultiVariant vertical, MultiVariant corner, MultiVariant fullblock) {
         MultiPartGenerator builder = MultiPartGenerator.multiPart(block.get());
         poleModelWhole(builder, whole, Quadrant.R0, OrnamentPole.TOP_LEFT, OrnamentPole.TOP_RIGHT, OrnamentPole.BOTTOM_LEFT);
         poleModelWhole(builder, whole, Quadrant.R90, OrnamentPole.TOP_RIGHT, OrnamentPole.TOP_LEFT, OrnamentPole.BOTTOM_RIGHT);
@@ -557,7 +439,7 @@ public abstract class OrnamentalBlockStateProvider {
                         .with(VariantMutator.UV_LOCK.withValue(yRot != Quadrant.R0)));
     }
 
-    public BlockModelDefinitionGenerator beamBlock(Supplier<? extends OrnamentBeam> block, MultiVariant whole, MultiVariant horizon, MultiVariant vertical, MultiVariant corner, MultiVariant fullblock) {
+    public BlockModelDefinitionGenerator beamBlock(Supplier<? extends Block> block, MultiVariant whole, MultiVariant horizon, MultiVariant vertical, MultiVariant corner, MultiVariant fullblock) {
         MultiPartGenerator builder = MultiPartGenerator.multiPart(block.get());
         beamModelWhole(builder, whole, Quadrant.R180, Quadrant.R180, Direction.Axis.X, OrnamentBeam.TOP_LEFT, OrnamentBeam.TOP_RIGHT, OrnamentBeam.BOTTOM_LEFT);
         beamModelWhole(builder, whole, Quadrant.R180, Quadrant.R90, Direction.Axis.Z, OrnamentBeam.TOP_LEFT, OrnamentBeam.TOP_RIGHT, OrnamentBeam.BOTTOM_LEFT);
@@ -622,7 +504,7 @@ public abstract class OrnamentalBlockStateProvider {
                         .with(VariantMutator.UV_LOCK.withValue(xRot != Quadrant.R0 || yRot != Quadrant.R0)));
     }
 
-    public BlockModelDefinitionGenerator supportBlock(Supplier<? extends OrnamentSupport> block, MultiVariant base, MultiVariant basetop, MultiVariant vertical, MultiVariant verticaltop, MultiVariant horizontalX, MultiVariant horizontalXtop, MultiVariant horizontalZ, MultiVariant horizontalZtop) {
+    public BlockModelDefinitionGenerator supportBlock(Supplier<? extends Block> block, MultiVariant base, MultiVariant basetop, MultiVariant vertical, MultiVariant verticaltop, MultiVariant horizontalX, MultiVariant horizontalXtop, MultiVariant horizontalZ, MultiVariant horizontalZtop) {
         MultiPartGenerator builder = MultiPartGenerator.multiPart(block.get());
         supportModelBase(builder, base, OrnamentSupport.CornerType.TOP_LEFT, false, Quadrant.R0);
         supportModelBase(builder, base, OrnamentSupport.CornerType.TOP_RIGHT, false, Quadrant.R90);
@@ -669,5 +551,157 @@ public abstract class OrnamentalBlockStateProvider {
         builder.with(
                 BlockModelGenerators.condition().term(OrnamentSupport.CORNER, corner).term(OrnamentSupport.UPPER_HALF, upper).term(connect, true),
                 model.with(VariantMutator.Y_ROT.withValue(y)).with(VariantMutator.UV_LOCK.withValue(true)));
+    }
+
+    /**
+     * A helper class for block model datagen.
+     * blockStates is populated with all valid blocks in the provided OrnamentFamily, but blocks can be skipped for more custom models.
+     * All blocks have a "top", "side", and "bottom" texture, unifying all blocks that have a full, column, or top-bottom texture.
+     * Textures are provided separately for Trapdoors, Doors, and Saddle Doors. Helper methods exist for Saddle Doors that share a Trapdoor model.
+     */
+    public static class BlockStateManager {
+        private final Map<Ornament, DeferredBlock<Block>> blockStates = Maps.newHashMap();
+        private Identifier topTexture;
+        private Identifier sideTexture;
+        private Identifier bottomTexture;
+        private Identifier fullBlockModel;
+        private Identifier trapdoorTexture;
+        private boolean orientable;
+        private Identifier doorTopTexture;
+        private Identifier doorSideTopTexture;
+        private Identifier doorBottomTexture;
+        private Identifier doorSideBottomTexture;
+        private Identifier saddledoorTopTexture;
+        private Identifier saddledoorSideTexture;
+        private Identifier saddledoorBottomTexture;
+
+        public static class Builder {
+            BlockStateManager blockStateManager;
+
+            public Builder(OrnamentFamily family) {
+                this.blockStateManager = new BlockStateManager();
+                this.blockStateManager.blockStates.putAll(family.getOrnaments());
+            }
+
+            /**
+             * Skips a specified Ornament. Use this for special cases of generation. This won't do anything if there is no Ornament to skip.
+             * @param ornament The ornament to skip.
+             */
+            public Builder skipBlock(Ornament ornament) {
+                this.blockStateManager.blockStates.remove(ornament);
+                return this;
+            }
+
+            /**
+             * Use this if the block model only has one texture across all faces.
+             */
+            public Builder allTexture(Identifier identifier) {
+                return topBottomTexture(identifier, identifier, identifier);
+            }
+
+            /**
+             * Use this if the block model has the same texture on the top and bottom.
+             */
+            public Builder columnTexture(Identifier end, Identifier side) {
+                return this.topBottomTexture(end, side, end);
+            }
+
+            /**
+             * Use this if the block model has different top and bottom textures, but the same texture on the rest of the sides.
+             */
+            public Builder topBottomTexture(Identifier top, Identifier side, Identifier bottom) {
+                this.blockStateManager.topTexture = top;
+                this.blockStateManager.sideTexture = side;
+                this.blockStateManager.bottomTexture = bottom;
+                return this;
+            }
+
+            /**
+             * For providing a full block model from
+             * @param block The parent block model that should be referenced.
+             */
+            public Builder fullBlockModel(Supplier<? extends Block> block) {
+                return this.fullBlockModel(ModelLocationUtils.getModelLocation(block.get()));
+            }
+
+            /**
+             * For providing a full block if one does not exist prior. Ideally, this shouldn't be required since Ornamental relies on parent mods, but is an option.
+             * @param location The block model location.
+             */
+            public Builder fullBlockModel(Identifier location) {
+                this.blockStateManager.fullBlockModel = location;
+                return this;
+            }
+
+            /**
+             * Provides an individual Trapdoor texture.
+             * @param texture The texture. Will apply to all faces.
+             * @param orientable If the model should use the orientable Trapdoor models
+             */
+            public Builder trapdoorTextures(Identifier texture, boolean orientable) {
+                this.blockStateManager.trapdoorTexture = texture;
+                this.blockStateManager.orientable = orientable;
+                return this;
+            }
+
+            /**
+             * Provides a single texture that applies to both halves of the door.
+             */
+            public Builder doorMatchingHalf(Identifier identifier) {
+                return this.doorTextures(identifier, identifier, identifier, identifier);
+            }
+
+            /**
+             * Provides a single texture that applies to one half of each door.
+             */
+            public Builder doorTopAndBottom(Identifier topTexture, Identifier bottomTexture) {
+                return this.doorTextures(topTexture, topTexture, bottomTexture, bottomTexture);
+            }
+
+            /**
+             * Provides individual textures for each half of the door, such as if the door should have a separate top texture from the sides, and vice versa for the bottom half.
+             */
+            public Builder doorTextures(Identifier top, Identifier topSide, Identifier bottom, Identifier bottomSide) {
+                this.blockStateManager.doorTopTexture = top;
+                this.blockStateManager.doorSideTopTexture = topSide;
+                this.blockStateManager.doorBottomTexture = bottom;
+                this.blockStateManager.doorSideBottomTexture = bottomSide;
+                return this;
+            }
+
+            /**
+             * Provides a single texture for a Saddle Door.
+             */
+            public Builder saddleDoorTexture(Identifier texture) {
+                return this.saddleDoorTextures(texture, texture, texture);
+            }
+
+            /**
+             * Provides textures for the Saddle Door where the top and bottom are separate.
+             */
+            public Builder saddleDoorTextures(Identifier top, Identifier side, Identifier bottom) {
+                this.blockStateManager.saddledoorTopTexture = top;
+                this.blockStateManager.saddledoorSideTexture = side;
+                this.blockStateManager.saddledoorBottomTexture = bottom;
+                return this;
+            }
+
+
+            /**
+             * Creates matching textures for a Trapdoor and Saddle Door.
+             */
+            public Builder trapdoorAndSaddledoor(Identifier texture, boolean orientable) {
+                this.blockStateManager.trapdoorTexture = texture;
+                this.blockStateManager.saddledoorTopTexture = this.blockStateManager.trapdoorTexture;
+                this.blockStateManager.saddledoorSideTexture = this.blockStateManager.trapdoorTexture;
+                this.blockStateManager.saddledoorBottomTexture = this.blockStateManager.trapdoorTexture;
+                this.blockStateManager.orientable = orientable;
+                return this;
+            }
+
+            public BlockStateManager build() {
+                return this.blockStateManager;
+            }
+        }
     }
 }

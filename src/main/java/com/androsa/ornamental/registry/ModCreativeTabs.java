@@ -1,6 +1,7 @@
 package com.androsa.ornamental.registry;
 
 import com.androsa.ornamental.OrnamentalMod;
+import com.androsa.ornamental.builder.Ornament;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -36,17 +37,17 @@ public class ModCreativeTabs {
     public static final List<Supplier<? extends Block>> SUPPORT_ORNAMENTS = Lists.newArrayList();
     public static final List<Supplier<? extends Item>> SPAWN_EGGS = Lists.newArrayList();
 
-    public static final Supplier<CreativeModeTab> STAIR_TAB = createTab("stair_ornaments", () -> new ItemStack(ModBlocks.diamond_stairs.get()), null);
-    public static final Supplier<CreativeModeTab> SLAB_TAB = createTab("slab_ornaments", () -> new ItemStack(ModBlocks.diamond_slab.get()), STAIR_TAB);
-    public static final Supplier<CreativeModeTab> FENCE_TAB = createTab("fence_ornaments", () -> new ItemStack(ModBlocks.diamond_fence.get()), SLAB_TAB);
-    public static final Supplier<CreativeModeTab> TRAPDOOR_TAB = createTab("trapdoor_ornaments", () -> new ItemStack(ModBlocks.diamond_trapdoor.get()), FENCE_TAB);
-    public static final Supplier<CreativeModeTab> FENCE_GATE_TAB = createTab("fence_gate_ornaments", () -> new ItemStack(ModBlocks.diamond_fence_gate.get()), TRAPDOOR_TAB);
-    public static final Supplier<CreativeModeTab> DOOR_TAB = createTab("door_ornaments", () -> new ItemStack(ModBlocks.diamond_door.get()), FENCE_GATE_TAB);
-    public static final Supplier<CreativeModeTab> POLE_TAB = createTab("pole_ornaments", () -> new ItemStack(ModBlocks.diamond_pole.get()), DOOR_TAB);
-    public static final Supplier<CreativeModeTab> BEAM_TAB = createTab("beam_ornaments", () -> new ItemStack(ModBlocks.diamond_beam.get()), POLE_TAB);
-    public static final Supplier<CreativeModeTab> WALL_TAB = createTab("wall_ornaments", () -> new ItemStack(ModBlocks.diamond_wall.get()), BEAM_TAB);
-    public static final Supplier<CreativeModeTab> SADDLE_DOOR_TAB = createTab("saddle_door_ornaments", () -> new ItemStack(ModBlocks.diamond_saddle_door.get()), WALL_TAB);
-    public static final Supplier<CreativeModeTab> SUPPORT_TAB = createTab("support_ornaments", () -> new ItemStack(ModBlocks.diamond_support.get()), SADDLE_DOOR_TAB);
+    public static final Supplier<CreativeModeTab> STAIR_TAB = createTab("stair_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.STAIR)), null);
+    public static final Supplier<CreativeModeTab> SLAB_TAB = createTab("slab_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.SLAB)), STAIR_TAB);
+    public static final Supplier<CreativeModeTab> FENCE_TAB = createTab("fence_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.FENCE)), SLAB_TAB);
+    public static final Supplier<CreativeModeTab> TRAPDOOR_TAB = createTab("trapdoor_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.TRAPDOOR)), FENCE_TAB);
+    public static final Supplier<CreativeModeTab> FENCE_GATE_TAB = createTab("fence_gate_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.FENCE_GATE)), TRAPDOOR_TAB);
+    public static final Supplier<CreativeModeTab> DOOR_TAB = createTab("door_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.DOOR)), FENCE_GATE_TAB);
+    public static final Supplier<CreativeModeTab> POLE_TAB = createTab("pole_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.POLE)), DOOR_TAB);
+    public static final Supplier<CreativeModeTab> BEAM_TAB = createTab("beam_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.BEAM)), POLE_TAB);
+    public static final Supplier<CreativeModeTab> WALL_TAB = createTab("wall_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.WALL)), BEAM_TAB);
+    public static final Supplier<CreativeModeTab> SADDLE_DOOR_TAB = createTab("saddle_door_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.SADDLE_DOOR)), WALL_TAB);
+    public static final Supplier<CreativeModeTab> SUPPORT_TAB = createTab("support_ornaments", () -> new ItemStack(ModBlocks.DIAMOND_FAMILY.getOrnament(Ornament.SUPPORT)), SADDLE_DOOR_TAB);
 
     private static Supplier<CreativeModeTab> createTab(String name, Supplier<ItemStack> icon, Supplier<CreativeModeTab> after) {
         return CREATIVE_TABS.register(name, () -> {

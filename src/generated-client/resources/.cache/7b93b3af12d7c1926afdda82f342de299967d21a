@@ -1,4 +1,4 @@
-// 26.2	2026-08-15T12:19:45.5044233	Model Definitions - ornamental
+// 26.2	2027-01-01T11:02:53.4826294	Model Definitions - ornamental
 0a97e376348d98154efc8dac766c0edf536f7e35 assets/ornamental/blockstates/amethyst_beam.json
 8f35ee01e42204a4b7c514a6dbef6fe00cad95b2 assets/ornamental/blockstates/amethyst_door.json
 da8a11557e9710d0abb9d01ac5957124a83a7f0c assets/ornamental/blockstates/amethyst_fence.json
@@ -115,7 +115,7 @@ a99667b2da19e7f112f320b40abf7db1f5e3773c assets/ornamental/blockstates/dirt_path
 bf9b020cadf5f23655bda1b94f0a105684e1685f assets/ornamental/blockstates/dirt_path_slab.json
 d4ea9ec5a2dcbfe543f45bd731d4063aac9f68ac assets/ornamental/blockstates/dirt_path_stairs.json
 fd8a4747440b644dd4e3676053543ab149b63583 assets/ornamental/blockstates/dirt_path_support.json
-c93c7dbca63085e9dd074451bac2e92ef47d2b69 assets/ornamental/blockstates/dirt_path_trapdoor.json
+c1b6c8e7136b352948f1d38a874a50dc0a310381 assets/ornamental/blockstates/dirt_path_trapdoor.json
 00172202077df780b4b2bf2048dbdf5bbfe8dde5 assets/ornamental/blockstates/dirt_path_wall.json
 80f19975e7f9571cfca334d1fcf5abe880672ad0 assets/ornamental/blockstates/dirt_pole.json
 2f0a884e8578bd548eab953b5db52771e3ccbbde assets/ornamental/blockstates/dirt_saddle_door.json
@@ -173,7 +173,7 @@ cf7fddeb114af7265fac28eeefa0b7bfd324d884 assets/ornamental/blockstates/grass_sad
 b157f55e0e2e2d95da44326534209425136faa06 assets/ornamental/blockstates/grass_slab.json
 7b808a52045f318d9eba38fe4de06d1ae7f214d7 assets/ornamental/blockstates/grass_stairs.json
 0731bdaeebbee3a73888718863ac5701fe5d3c78 assets/ornamental/blockstates/grass_support.json
-a825ab529dbf921ee6f7cf138d3de2157770dff2 assets/ornamental/blockstates/grass_trapdoor.json
+57cd5ed916ca083cfe5b31b67ead102995982bfd assets/ornamental/blockstates/grass_trapdoor.json
 343336a0c4d7861f0d73e51082d4c1e7642c1f5f assets/ornamental/blockstates/grass_wall.json
 1552df4fa347d6a6cdafb9d42395b752649dc49a assets/ornamental/blockstates/hay_beam.json
 164fe9c2dad60264efdccfa73e68d7a9f57757a9 assets/ornamental/blockstates/hay_door.json

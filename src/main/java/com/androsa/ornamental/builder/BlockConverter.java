@@ -1,5 +1,6 @@
 package com.androsa.ornamental.builder;
 
+import com.androsa.ornamental.registry.helper.OrnamentFamily;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
@@ -16,10 +17,10 @@ import java.util.function.Supplier;
  * This record holds all the information necessary to test and convert a block.
  *
  * @param predicate the predicate to test against. For more information, see {@link BlockConvertPredicate#test(BlockState, Level, BlockPos, Player, InteractionHand, BlockHitResult)}.
- * @param list a Supplier containing a list of target blocks.
+ * @param list the OrnamentFamily to fetch blocks from. Conversion will fail if the OrnamentFamily does not contain a block for a valid Ornament. TODO: non-OrnamentFamily block support
  * @param sound the SoundEvent that plays on conversion.
  */
-public record BlockConverter(BlockConvertPredicate predicate, Supplier<List<Supplier<? extends Block>>> list, SoundEvent sound) {
+public record BlockConverter(BlockConvertPredicate predicate, Supplier<OrnamentFamily> list, SoundEvent sound) {
 
     public interface BlockConvertPredicate {
         /**

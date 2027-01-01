@@ -2,6 +2,7 @@ package com.androsa.ornamental.blocks;
 
 import com.androsa.ornamental.builder.BlockConverter;
 import com.androsa.ornamental.builder.OrnamentBuilder;
+import com.androsa.ornamental.builder.Ornament;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
@@ -16,7 +17,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.*;
@@ -162,7 +162,7 @@ public class OrnamentWall extends WallBlock implements OrnamentalBlock {
         if (builder.convertPredicates != null) {
             for (BlockConverter converter : builder.convertPredicates) {
                 if (converter.predicate().test(state, worldIn, pos, player, hand, result)) {
-                    return changeBlock(itemstack, converter.list().get().get(8), converter.sound(), worldIn, pos, player, hand);
+                    return changeBlock(itemstack, converter.list().get().getOrnament(Ornament.WALL), converter.sound(), worldIn, pos, player, hand);
                 }
             }
         }

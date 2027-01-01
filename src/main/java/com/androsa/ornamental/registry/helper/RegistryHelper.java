@@ -4,19 +4,81 @@ import com.androsa.ornamental.blocks.*;
 import com.androsa.ornamental.builder.OrnamentBuilder;
 import com.androsa.ornamental.data.OrnamentalBlockTags;
 import com.androsa.ornamental.data.OrnamentalItemTags;
-import com.google.common.collect.Lists;
+import com.androsa.ornamental.items.OrnamentBlockItem;
+import com.androsa.ornamental.items.OrnamentTallBlockItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Supplier;
 
 public class RegistryHelper extends MasterRegistryHelper {
 
     public RegistryHelper(DeferredRegister.Blocks blockreg, DeferredRegister.Items itemreg) {
         super(blockreg, itemreg);
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> stairsBlock() {
+        return OrnamentStair::new;
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> slabBlock() {
+        return OrnamentSlab::new;
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> fenceBlock() {
+        return OrnamentFence::new;
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> trapDoorBlock() {
+        return OrnamentTrapDoor::new;
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> fenceGateBlock() {
+        return OrnamentFenceGate::new;
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> doorBlock() {
+        return OrnamentDoor::new;
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> poleBlock() {
+        return OrnamentPole::new;
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> beamBlock() {
+        return OrnamentBeam::new;
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> wallBlock() {
+        return OrnamentWall::new;
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> saddleDoorBlock() {
+        return OrnamentSaddleDoor::new;
+    }
+
+    @Override
+    public <O extends OrnamentBuilder> BlockFactory<Block, O> supportBlock() {
+        return OrnamentSupport::new;
+    }
+
+    @Override
+    public ItemFactory<BlockItem> blockItem() {
+        return OrnamentBlockItem::new;
+    }
+
+    @Override
+    public ItemFactory<BlockItem> tallBlockItem() {
+        return OrnamentTallBlockItem::new;
     }
 
     @Override
@@ -94,126 +156,5 @@ public class RegistryHelper extends MasterRegistryHelper {
         return new TagHelper(
                 this.array(OrnamentalBlockTags.SUPPORTS),
                 this.array(OrnamentalItemTags.SUPPORTS));
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#stairs(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentStair> stairs(OrnamentBuilder builder) {
-        return stairs(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentStair> stairs(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return stairs(builder, blocktags, itemtags, OrnamentStair::new);
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#slab(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentSlab> slab(OrnamentBuilder builder) {
-        return slab(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentSlab> slab(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return slab(builder, blocktags, itemtags, OrnamentSlab::new);
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#fence(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentFence> fence(OrnamentBuilder builder) {
-        return fence(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentFence> fence(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return fence(builder, blocktags, itemtags, OrnamentFence::new);
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#trapdoor(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentTrapDoor> trapdoor(OrnamentBuilder builder) {
-        return trapdoor(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentTrapDoor> trapdoor(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return trapdoor(builder, blocktags, itemtags, OrnamentTrapDoor::new);
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#fencegate(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentFenceGate> fencegate(OrnamentBuilder builder) {
-        return fencegate(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentFenceGate> fencegate(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return fencegate(builder, blocktags, itemtags, OrnamentFenceGate::new);
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#door(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentDoor> door(OrnamentBuilder builder) {
-        return door(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentDoor> door(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return door(builder, blocktags, itemtags, OrnamentDoor::new);
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#pole(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentPole> pole(OrnamentBuilder builder) {
-        return pole(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentPole> pole(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return pole(builder, blocktags, itemtags, OrnamentPole::new);
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#beam(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentBeam> beam(OrnamentBuilder builder) {
-        return beam(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentBeam> beam(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return beam(builder, blocktags, itemtags, OrnamentBeam::new);
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#wall(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentWall> wall(OrnamentBuilder builder) {
-        return wall(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentWall> wall(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return wall(builder, blocktags, itemtags, OrnamentWall::new);
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#saddledoor(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentSaddleDoor> saddledoor(OrnamentBuilder builder) {
-        return saddledoor(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentSaddleDoor> saddledoor(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return saddledoor(builder, blocktags, itemtags, OrnamentSaddleDoor::new);
-    }
-
-    /**
-     * Examples of creating template methods of {@link MasterRegistryHelper#support(OrnamentBuilder, ArrayList, ArrayList, BlockFactory)}.
-     */
-    public DeferredBlock<OrnamentSupport> support(OrnamentBuilder builder) {
-        return support(builder, Lists.newArrayList(), Lists.newArrayList());
-    }
-
-    public DeferredBlock<OrnamentSupport> support(OrnamentBuilder builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        return support(builder, blocktags, itemtags, OrnamentSupport::new);
     }
 }

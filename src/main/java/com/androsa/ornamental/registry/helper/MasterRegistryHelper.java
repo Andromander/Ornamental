@@ -1,10 +1,7 @@
 package com.androsa.ornamental.registry.helper;
 
-import com.androsa.ornamental.blocks.*;
 import com.androsa.ornamental.builder.OrnamentBuilder;
-import com.androsa.ornamental.items.OrnamentBlockItem;
-import com.androsa.ornamental.items.OrnamentTallBlockItem;
-import com.androsa.ornamental.registry.ModCreativeTabs;
+import com.androsa.ornamental.builder.Ornament;
 import com.google.common.collect.Lists;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -13,16 +10,17 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Function;
 import java.util.function.Supplier;
 
 public abstract class MasterRegistryHelper {
 
     protected final DeferredRegister.Blocks blockRegistry;
     protected final DeferredRegister.Items itemRegistry;
+    protected final RegistryFamily<OrnamentBuilder, BlockItem> registryFamily;
 
     /**
      * A helper class for registration. This covers the basics, but may also be extended for custom methods.
@@ -33,7 +31,141 @@ public abstract class MasterRegistryHelper {
     public MasterRegistryHelper(DeferredRegister.Blocks blockreg, DeferredRegister.Items itemreg) {
         this.blockRegistry = blockreg;
         this.itemRegistry = itemreg;
+
+        RegistryHolder<OrnamentBuilder, BlockItem> stairs = new RegistryHolder<>(
+                Ornament.STAIR,
+                this.stairTags(),
+                this::stairProperties,
+                this.stairsBlock(),
+                this.blockItem());
+        RegistryHolder<OrnamentBuilder, BlockItem> slab = new RegistryHolder<>(
+                Ornament.SLAB,
+                this.slabTags(),
+                this::slabProperties,
+                this.slabBlock(),
+                this.blockItem());
+        RegistryHolder<OrnamentBuilder, BlockItem> fence = new RegistryHolder<>(
+                Ornament.FENCE,
+                this.fenceTags(),
+                this::fenceProperties,
+                this.fenceBlock(),
+                this.blockItem());
+        RegistryHolder<OrnamentBuilder, BlockItem> trapdoor = new RegistryHolder<>(
+                Ornament.TRAPDOOR,
+                this.trapdoorTags(),
+                this::trapdoorProperties,
+                this.trapDoorBlock(),
+                this.blockItem());
+        RegistryHolder<OrnamentBuilder, BlockItem> fence_gate = new RegistryHolder<>(
+                Ornament.FENCE_GATE,
+                this.fencegateTags(),
+                this::fencegateProperties,
+                this.fenceGateBlock(),
+                this.blockItem());
+        RegistryHolder<OrnamentBuilder, BlockItem> door = new RegistryHolder<>(
+                Ornament.DOOR,
+                this.doorTags(),
+                this::doorProperties,
+                this.doorBlock(),
+                this.tallBlockItem());
+        RegistryHolder<OrnamentBuilder, BlockItem> pole = new RegistryHolder<>(
+                Ornament.POLE,
+                this.poleTags(),
+                this::poleProperties,
+                this.poleBlock(),
+                this.blockItem());
+        RegistryHolder<OrnamentBuilder, BlockItem> beam = new RegistryHolder<>(
+                Ornament.BEAM,
+                this.beamTags(),
+                this::beamProperties,
+                this.beamBlock(),
+                this.blockItem());
+        RegistryHolder<OrnamentBuilder, BlockItem> wall = new RegistryHolder<>(
+                Ornament.WALL,
+                this.wallTags(),
+                this::wallProperties,
+                this.wallBlock(),
+                this.blockItem());
+        RegistryHolder<OrnamentBuilder, BlockItem> saddle_door = new RegistryHolder<>(
+                Ornament.SADDLE_DOOR,
+                this.saddledoorTags(),
+                this::saddledoorProperties,
+                this.saddleDoorBlock(),
+                this.blockItem());
+        RegistryHolder<OrnamentBuilder, BlockItem> support = new RegistryHolder<>(
+                Ornament.SUPPORT,
+                this.supportTags(),
+                this::supportProperties,
+                this.supportBlock(),
+                this.blockItem());
+
+        this.registryFamily = new RegistryFamily<>(stairs, slab, fence, trapdoor, fence_gate, door, pole, beam, wall, saddle_door, support);
     }
+
+    /**
+     * The block to use for creating a Stairs Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> stairsBlock();
+
+    /**
+     * The block to use for creating a Slab Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> slabBlock();
+
+    /**
+     * The block to use for creating a Fence Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> fenceBlock();
+
+    /**
+     * The block to use for creating a Trapdoor Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> trapDoorBlock();
+
+    /**
+     * The block to use for creating a Fence Gate Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> fenceGateBlock();
+
+    /**
+     * The block to use for creating a Door Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> doorBlock();
+
+    /**
+     * The block to use for creating a Pole Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> poleBlock();
+
+    /**
+     * The block to use for creating a Beam Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> beamBlock();
+
+    /**
+     * The block to use for creating a Wall Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> wallBlock();
+
+    /**
+     * The block to use for creating a Saddle Door Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> saddleDoorBlock();
+
+    /**
+     * The block to use for creating a Support Ornament.
+     */
+    public abstract <O extends OrnamentBuilder> BlockFactory<Block, O> supportBlock();
+
+    /**
+     * The BlockItem to use for most blocks.
+     */
+    public abstract ItemFactory<BlockItem> blockItem();
+
+    /**
+     * The BlockItem to use for blocks that are 2-blocks tall, such as Doors.
+     */
+    public abstract ItemFactory<BlockItem> tallBlockItem();
 
     /**
      * For creating properties for an OrnamentStair.
@@ -201,219 +333,78 @@ public abstract class MasterRegistryHelper {
     protected abstract TagHelper supportTags();
 
     /**
-     * For registering an OrnamentStair. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentStair object.
-     * @return Supplier for an OrnamentStair.
-     */
-    public <T extends OrnamentStair, O extends OrnamentBuilder> DeferredBlock<T> stairs(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_stairs";
-        BlockBehaviour.Properties props = stairProperties(builder, name);
-        blocktags.addAll(stairTags().blockTags());
-        itemtags.addAll(stairTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 4, OrnamentBlockItem::new), ModCreativeTabs.STAIR_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
-     * For registering an OrnamentSlab. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentSlab object.
-     * @return Supplier for an OrnamentSlab.
-     */
-    public <T extends OrnamentSlab, O extends OrnamentBuilder> DeferredBlock<T> slab(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_slab";
-        BlockBehaviour.Properties props = slabProperties(builder, name);
-        blocktags.addAll(slabTags().blockTags());
-        itemtags.addAll(slabTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 3, OrnamentBlockItem::new), ModCreativeTabs.SLAB_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
-     * For registering an OrnamentFence. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentFence object.
-     * @return Supplier for an OrnamentFence.
-     */
-    public <T extends OrnamentFence, O extends OrnamentBuilder> DeferredBlock<T> fence(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_fence";
-        BlockBehaviour.Properties props = fenceProperties(builder, name);
-        blocktags.addAll(fenceTags().blockTags());
-        itemtags.addAll(fenceTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 1, OrnamentBlockItem::new), ModCreativeTabs.FENCE_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
-     * For registering an OrnamentTrapDoor. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentTrapDoor object.
-     * @return Supplier for an OrnamentTrapDoor.
-     */
-    public <T extends OrnamentTrapDoor, O extends OrnamentBuilder> DeferredBlock<T> trapdoor(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_trapdoor";
-        BlockBehaviour.Properties props = trapdoorProperties(builder, name);
-        blocktags.addAll(trapdoorTags().blockTags());
-        itemtags.addAll(trapdoorTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 5, OrnamentBlockItem::new), ModCreativeTabs.TRAPDOOR_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
-     * For registering an OrnamentFenceGate. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentFenceGate object.
-     * @return Supplier for an OrnamentFenceGate.
-     */
-    public <T extends OrnamentFenceGate, O extends OrnamentBuilder> DeferredBlock<T> fencegate(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_fence_gate";
-        BlockBehaviour.Properties props = fencegateProperties(builder, name);
-        blocktags.addAll(fencegateTags().blockTags());
-        itemtags.addAll(fencegateTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 2, OrnamentBlockItem::new), ModCreativeTabs.FENCE_GATE_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
-     * For registering an OrnamentDoor. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentDoor object.
-     * @return Supplier for an OrnamentDoor.
-     */
-    public <T extends OrnamentDoor, O extends OrnamentBuilder> DeferredBlock<T> door(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_door";
-        BlockBehaviour.Properties props = doorProperties(builder, name);
-        blocktags.addAll(doorTags().blockTags());
-        itemtags.addAll(doorTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 0, OrnamentTallBlockItem::new), ModCreativeTabs.DOOR_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
-     * For registering an OrnamentPole. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentPole object.
-     * @return Supplier for an OrnamentPole.
-     */
-    public <T extends OrnamentPole, O extends OrnamentBuilder> DeferredBlock<T> pole(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_pole";
-        BlockBehaviour.Properties props = poleProperties(builder, name);
-        blocktags.addAll(poleTags().blockTags());
-        itemtags.addAll(poleTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 6, OrnamentBlockItem::new), ModCreativeTabs.POLE_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
-     * For registering an OrnamentBeam. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentBeam object.
-     * @return Supplier for an OrnamentBeam.
-     */
-    public <T extends OrnamentBeam, O extends OrnamentBuilder> DeferredBlock<T> beam(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_beam";
-        BlockBehaviour.Properties props = beamProperties(builder, name);
-        blocktags.addAll(beamTags().blockTags());
-        itemtags.addAll(beamTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 7, OrnamentBlockItem::new), ModCreativeTabs.BEAM_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
-     * For registering an OrnamentWall. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentWall object.
-     * @return Supplier for an OrnamentWall.
-     */
-    public <T extends OrnamentWall, O extends OrnamentBuilder> DeferredBlock<T> wall(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_wall";
-        BlockBehaviour.Properties props = wallProperties(builder, name);
-        blocktags.addAll(wallTags().blockTags());
-        itemtags.addAll(wallTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 8, OrnamentBlockItem::new), ModCreativeTabs.WALL_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
-     * For registering an OrnamentSaddleDoor. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentSaddleDoor object.
-     * @return Supplier for an OrnamentSaddleDoor.
-     */
-    public <T extends OrnamentSaddleDoor, O extends OrnamentBuilder> DeferredBlock<T> saddledoor(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_saddle_door";
-        BlockBehaviour.Properties props = saddledoorProperties(builder, name);
-        blocktags.addAll(saddledoorTags().blockTags());
-        itemtags.addAll(saddledoorTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 9, OrnamentBlockItem::new), ModCreativeTabs.SADDLE_DOOR_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
-     * For registering an OrnamentSupport. This method contains everything required for registration.
-     * @param builder OrnamentBuilder.
-     * @param blocktags A list of tags for the individual block.
-     * @param itemtags A list of tags for the individual item.
-     * @param factory The block class required to create an OrnamentSupport object.
-     * @return Supplier for an OrnamentSupport.
-     */
-    public <T extends OrnamentSupport, O extends OrnamentBuilder> DeferredBlock<T> support(O builder, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags, BlockFactory<T, O> factory) {
-        String name = builder.name + "_support";
-        BlockBehaviour.Properties props = supportProperties(builder, name);
-        blocktags.addAll(supportTags().blockTags());
-        itemtags.addAll(supportTags().itemTags());
-
-        return registerBlock(builder, name, () -> factory.create(builder, props), item ->
-                registerBlockItem(item, name, builder, 10, OrnamentBlockItem::new), ModCreativeTabs.SUPPORT_ORNAMENTS, blocktags, itemtags);
-    }
-
-    /**
      * INTERNAL USE
      */
-    private <T extends Block> DeferredBlock<T> registerBlock(OrnamentBuilder builder, String name, Supplier<? extends T> block, Function<Supplier<T>, Supplier<? extends Item>> item, List<Supplier<? extends Block>> tab, ArrayList<List<Supplier<? extends Block>>> blocktags, ArrayList<List<Supplier<? extends Block>>> itemtags) {
-        DeferredBlock<T> reg = blockRegistry.register(name, block);
-        itemRegistry.register(name, item.apply(reg));
-        tab.add(reg);
+    public OrnamentFamily.Builder registerFamily(OrnamentBuilder builder) {
+        OrnamentFamily.Builder family = new OrnamentFamily.Builder(builder);
 
-        blocktags.addAll(builder.tags.blockTags());
-        for (List<Supplier<? extends Block>> tag : blocktags) {
-            tag.add(reg);
+        if (builder.validOrnaments.contains(Ornament.STAIR)) {
+            family.stairs(register(registryFamily.stair(), builder));
+            family.stairsTags(registryFamily.stair().tagHelper().blockTags(), registryFamily.stair().tagHelper().itemTags());
+            family.stairsTags(builder.tags.blockTags(), builder.tags.itemTags());
         }
-        itemtags.addAll(builder.tags.itemTags());
-        for (List<Supplier<? extends Block>> tag : itemtags) {
-            tag.add(reg);
+        if (builder.validOrnaments.contains(Ornament.SLAB)) {
+            family.slab(register(registryFamily.slab(), builder));
+            family.slabTags(registryFamily.slab().tagHelper().blockTags(), registryFamily.slab().tagHelper().itemTags());
+            family.slabTags(builder.tags.blockTags(), builder.tags.itemTags());
         }
+        if (builder.validOrnaments.contains(Ornament.FENCE)) {
+            family.fence(register(registryFamily.fence(), builder));
+            family.fenceTags(registryFamily.fence().tagHelper().blockTags(), registryFamily.fence().tagHelper().itemTags());
+            family.fenceTags(builder.tags.blockTags(), builder.tags.itemTags());
+        }
+        if (builder.validOrnaments.contains(Ornament.TRAPDOOR)) {
+            family.trapdoor(register(registryFamily.trapDoor(), builder));
+            family.trapdoorTags(registryFamily.trapDoor().tagHelper().blockTags(), registryFamily.trapDoor().tagHelper().itemTags());
+            family.trapdoorTags(builder.tags.blockTags(), builder.tags.itemTags());
+        }
+        if (builder.validOrnaments.contains(Ornament.FENCE_GATE)) {
+            family.fencegate(register(registryFamily.fenceGate(), builder));
+            family.fencegateTags(registryFamily.fenceGate().tagHelper().blockTags(), registryFamily.fenceGate().tagHelper().itemTags());
+            family.fencegateTags(builder.tags.blockTags(), builder.tags.itemTags());
+        }
+        if (builder.validOrnaments.contains(Ornament.DOOR)) {
+            family.door(register(registryFamily.door(), builder));
+            family.doorTags(registryFamily.door().tagHelper().blockTags(), registryFamily.door().tagHelper().itemTags());
+            family.doorTags(builder.tags.blockTags(), builder.tags.itemTags());
+        }
+        if (builder.validOrnaments.contains(Ornament.POLE)) {
+            family.pole(register(registryFamily.pole(), builder));
+            family.poleTags(registryFamily.pole().tagHelper().blockTags(), registryFamily.pole().tagHelper().itemTags());
+            family.poleTags(builder.tags.blockTags(), builder.tags.itemTags());
+        }
+        if (builder.validOrnaments.contains(Ornament.BEAM)) {
+            family.beam(register(registryFamily.beam(), builder));
+            family.beamTags(registryFamily.beam().tagHelper().blockTags(), registryFamily.beam().tagHelper().itemTags());
+            family.beamTags(builder.tags.blockTags(), builder.tags.itemTags());
+        }
+        if (builder.validOrnaments.contains(Ornament.WALL)) {
+            family.wall(register(registryFamily.wall(), builder));
+            family.wallTags(registryFamily.wall().tagHelper().blockTags(), registryFamily.wall().tagHelper().itemTags());
+            family.wallTags(builder.tags.blockTags(), builder.tags.itemTags());
+        }
+        if (builder.validOrnaments.contains(Ornament.SADDLE_DOOR)) {
+            family.saddledoor(register(registryFamily.saddleDoor(), builder));
+            family.saddledoorTags(registryFamily.saddleDoor().tagHelper().blockTags(), registryFamily.saddleDoor().tagHelper().itemTags());
+            family.saddledoorTags(builder.tags.blockTags(), builder.tags.itemTags());
+        }
+        if (builder.validOrnaments.contains(Ornament.SUPPORT)) {
+            family.support(register(registryFamily.support(), builder));
+            family.supportTags(registryFamily.support().tagHelper().blockTags(), registryFamily.support().tagHelper().itemTags());
+            family.supportTags(builder.tags.blockTags(), builder.tags.itemTags());
+        }
+
+        return family;
+    }
+
+    public <O extends OrnamentBuilder> DeferredBlock<Block> register(RegistryHolder<O, BlockItem> registryHolder, O builder) {
+        String name = builder.name + "_" + registryHolder.ornament().getSuffix();
+        BlockBehaviour.Properties props = registryHolder.propertyFactory().create(builder, name);
+
+        DeferredBlock<Block> reg = blockRegistry.register(name, () -> registryHolder.blockFactory().create(builder, props));
+        Supplier<BlockItem> item = registerBlockItem(reg, name, builder, registryHolder.ornament().getFuelIndex(), registryHolder.itemFactory());
+        itemRegistry.register(name, item);
+        registryHolder.ornament().getCreativeTab().add(reg);
 
         return reg;
     }
@@ -436,7 +427,12 @@ public abstract class MasterRegistryHelper {
     }
 
     @FunctionalInterface
-    public interface BlockFactory<T extends OrnamentalBlock, O extends OrnamentBuilder> {
+    public interface PropertyFactory {
+        BlockBehaviour.Properties create(OrnamentBuilder builder, String name);
+    }
+
+    @FunctionalInterface
+    public interface BlockFactory<T extends Block, O extends OrnamentBuilder> {
         T create(O builder, BlockBehaviour.Properties props);
     }
 
@@ -451,4 +447,15 @@ public abstract class MasterRegistryHelper {
      * @param itemTags the Item Tags to provide.
      */
     public record TagHelper(ArrayList<List<Supplier<? extends Block>>> blockTags, ArrayList<List<Supplier<? extends Block>>> itemTags) { }
+
+    @NullMarked
+    public record RegistryFamily<O extends OrnamentBuilder, I extends BlockItem>(
+            RegistryHolder<O, I> stair, RegistryHolder<O, I> slab,
+            RegistryHolder<O, I> fence, RegistryHolder<O, I> trapDoor,
+            RegistryHolder<O, I> fenceGate, RegistryHolder<O, I> door,
+            RegistryHolder<O, I> pole, RegistryHolder<O, I> beam,
+            RegistryHolder<O, I> wall, RegistryHolder<O, I> saddleDoor,
+            RegistryHolder<O, I> support) { }
+
+    public record RegistryHolder<O extends OrnamentBuilder, I extends BlockItem>(Ornament ornament, TagHelper tagHelper, PropertyFactory propertyFactory, BlockFactory<Block, O> blockFactory, ItemFactory<I> itemFactory) { }
 }

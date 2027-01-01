@@ -2,6 +2,7 @@ package com.androsa.ornamental.blocks;
 
 import com.androsa.ornamental.builder.BlockConverter;
 import com.androsa.ornamental.builder.OrnamentBuilder;
+import com.androsa.ornamental.builder.Ornament;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.MapCodec;
@@ -358,7 +359,7 @@ public class OrnamentPole extends Block implements SimpleWaterloggedBlock, Ornam
         if (builder.convertPredicates != null) {
             for (BlockConverter converter : builder.convertPredicates) {
                 if (converter.predicate().test(state, worldIn, pos, player, hand, result)) {
-                    return changeBlock(stack, converter.list().get().get(6), converter.sound(), worldIn, pos, player, hand);
+                    return changeBlock(stack, converter.list().get().getOrnament(Ornament.POLE), converter.sound(), worldIn, pos, player, hand);
                 }
             }
         }
