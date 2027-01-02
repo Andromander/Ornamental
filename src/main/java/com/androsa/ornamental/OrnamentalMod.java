@@ -33,6 +33,7 @@ public class OrnamentalMod {
 
     public void clientData(GatherDataEvent.Client event) {
         event.createProvider(OrnamentalModelProvider::new);
+        event.createProvider(OrnamentalEnglishLang::new);
     }
 
     public void serverData(GatherDataEvent.Server event) {
