@@ -1,8 +1,8 @@
 package com.androsa.ornamental.data.provider;
 
+import com.androsa.ornamental.registry.ModEntities;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.EntityLootSubProvider;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -13,16 +13,14 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
-import java.util.function.Supplier;
-
 public abstract class GolemLootTableProvider extends EntityLootSubProvider {
 
     protected GolemLootTableProvider(FeatureFlagSet feature, HolderLookup.Provider provider) {
         super(feature, provider);
     }
 
-    public void add(Supplier<? extends EntityType<?>> entity, LootTable.Builder table) {
-        super.add(entity.get(), table);
+    public void add(ModEntities.GolemHolder<?> entity, LootTable.Builder table) {
+        super.add(entity.golem().get(), table);
     }
 
     public LootTable.Builder flowerGolemTable(Block flower, ItemLike drop) {

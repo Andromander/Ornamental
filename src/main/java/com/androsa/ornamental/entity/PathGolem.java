@@ -73,7 +73,7 @@ public class PathGolem extends DirtGolem {
 
         if (item instanceof HoeItem) {
             if (this.level() instanceof ServerLevel server) {
-                GrassGolem grass = ModEntities.GRASS_GOLEM.get().create(this.level(), EntitySpawnReason.CONVERSION);
+                GrassGolem grass = ModEntities.GRASS_GOLEM.golem().get().create(this.level(), EntitySpawnReason.CONVERSION);
                 grass.copyPosition(this);
                 EventHooks.finalizeMobSpawn(grass, server, server.getCurrentDifficultyAt(grass.blockPosition()), EntitySpawnReason.CONVERSION, null);
                 grass.setNoAi(this.isNoAi());

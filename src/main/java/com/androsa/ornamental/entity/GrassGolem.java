@@ -114,13 +114,13 @@ public class GrassGolem extends DirtGolem {
                 }
             }
             case ShovelItem shovel -> {
-                PathGolem path = ModEntities.PATH_GOLEM.get().create(this.level(), EntitySpawnReason.CONVERSION);
+                PathGolem path = ModEntities.PATH_GOLEM.golem().get().create(this.level(), EntitySpawnReason.CONVERSION);
                 addFreshEntity(path);
                 itemstack.hurtAndBreak(1, player, hand.asEquipmentSlot());
                 this.level().playSound(null, this.blockPosition(), SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             case HoeItem hoe -> {
-                DirtGolem dirt = ModEntities.DIRT_GOLEM.get().create(this.level(), EntitySpawnReason.CONVERSION);
+                DirtGolem dirt = ModEntities.DIRT_GOLEM.golem().get().create(this.level(), EntitySpawnReason.CONVERSION);
                 addFreshEntity(dirt);
                 itemstack.hurtAndBreak(1, player, hand.asEquipmentSlot());
                 this.level().playSound(null, this.blockPosition(), SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);

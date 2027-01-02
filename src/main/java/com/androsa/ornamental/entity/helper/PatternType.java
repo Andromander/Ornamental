@@ -6,6 +6,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.pattern.BlockPattern;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import javax.annotation.Nullable;
 import java.util.function.Supplier;
@@ -35,11 +36,11 @@ public enum PatternType {
     MAGMA            (ModEntities.MAGMA_GOLEM, GolemPatterns.getMagmaPattern()),
     CALCITE          (ModEntities.CALCITE_GOLEM, GolemPatterns.getCalcitePattern());
 
-    private final Supplier<? extends EntityType<? extends AbstractGolem>> supplierEntity;
+    private final DeferredHolder<EntityType<?>, ? extends EntityType<? extends AbstractGolem>> supplierEntity;
     private final BlockPattern blockPattern;
 
-    PatternType(Supplier<? extends EntityType<? extends AbstractGolem>> entity, BlockPattern pattern) {
-        this.supplierEntity = entity;
+    PatternType(ModEntities.GolemHolder<? extends AbstractGolem> entity, BlockPattern pattern) {
+        this.supplierEntity = entity.golem();
         this.blockPattern = pattern;
     }
 

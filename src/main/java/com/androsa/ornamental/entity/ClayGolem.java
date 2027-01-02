@@ -72,7 +72,7 @@ public class ClayGolem extends OrnamentalGolem {
     public void aiStep() {
         if (this.isOnFire()) {
             if (this.level() instanceof ServerLevel server) {
-                BrickGolem brick = ModEntities.BRICK_GOLEM.get().create(this.level(), EntitySpawnReason.CONVERSION);
+                BrickGolem brick = ModEntities.BRICK_GOLEM.golem().get().create(this.level(), EntitySpawnReason.CONVERSION);
                 brick.copyPosition(this);
                 EventHooks.finalizeMobSpawn(brick, server, server.getCurrentDifficultyAt(brick.blockPosition()), EntitySpawnReason.CONVERSION, null);
                 brick.setNoAi(this.isNoAi());
